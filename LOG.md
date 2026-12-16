@@ -107,3 +107,40 @@ Nothing for now.
 ### Next
 - Session 4 (last of Module 0): write down the project's four contracts, and save the
   list of installed libraries so the project can be rebuilt anywhere.
+
+
+  ## Session 4 - 2026-12-16
+
+Goal: write down how the project's parts will talk to each other. Last session of Module 0.
+
+### Steps
+1. Warm-up: activated the toolbox and ran `python -m pytest -v` → 2 passed, 1 xfailed.
+2. Explored text positions in Python's interactive mode (`python`, then `exit()` to leave):
+   - `text = "Call me at 9876543210 tomorrow"`
+   - `text[11:21]` → `'9876543210'` (counting starts at 0; the end position is not included)
+3. Wrote CONTRACTS.md with the 4 agreed shapes:
+   - Finding: type, start, end, text
+   - Test case: a message + the findings expected in it (one per line in a .jsonl file)
+   - Coat-check: hide() and restore()
+   - Server: accepts the same requests as OpenAI's chat API
+4. Saved the toolbox's shopping list: `pip freeze > requirements.txt`
+   (anyone can rebuild it with `pip install -r requirements.txt`).
+5. Committed and pushed to GitHub.
+
+### Learned
+- A contract is the agreed shape of data between two parts of the project. As long as
+  the shape stays the same, each part can change on the inside without breaking the others.
+- Positions (start/end) say exactly where a finding is, so the right characters get replaced
+  even if the same value appears twice.
+- `.venv` stays out of git; requirements.txt goes in, because it can rebuild `.venv` anywhere.
+
+### Confused about
+Nothing for now.
+
+### Noticed
+My current find_phone() returns just the number, not a full finding (type, start, end, text).
+It doesn't follow contract 1 yet. Fixing that is the first job in Module 2.
+
+### Next
+- Module 1, Session 5: start the fake data factory (generate test messages with fake
+  Indian names, phones and PANs, where we know exactly where each one is).
