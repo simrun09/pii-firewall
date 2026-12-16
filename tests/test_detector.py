@@ -1,0 +1,15 @@
+from pii_firewall.detector import find_phone
+import pytest
+
+def test_finds_plain_number():
+    assert find_phone("Call me at 9876543210 tomorrow") == "9876543210"
+
+
+def test_returns_none_when_no_number():
+    assert find_phone("No number here") is None
+
+
+@pytest.mark.xfail(reason="Numbers with spaces not handled yet - fix in Module 2")
+def test_finds_number_with_spaces():
+    assert find_phone("Call me at 98765 43210") == "98765 43210"
+
