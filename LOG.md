@@ -70,3 +70,40 @@ Nothing for now.
 ### Next
 - Session 3: set up the project's folder structure and write my first automated test.
 - Still pending from Session 1: make the phone finder handle numbers with spaces (Module 2).
+
+
+
+## Session 3 - 2026-12-16
+
+Goal: organize the code properly and write my first automated tests.
+
+### Steps
+1. Started the session: `cd ~/projects/pii-firewall` and `source .venv/bin/activate`.
+2. Installed pytest into the project's toolbox: `pip install pytest`.
+3. Created the folder structure:
+   - `pii_firewall/` for the code, with an empty `__init__.py` (marks it as a package)
+   - `tests/` for the tests
+4. Moved my phone finder: `git mv phone_check.py pii_firewall/detector.py`, and removed
+   the print lines (checking is now the tests' job).
+5. Wrote 3 tests in `tests/test_detector.py`:
+   - finds a plain 10-digit number → passes
+   - returns None when there's no number → passes
+   - finds a number with a space ("98765 43210") → fails (known bug)
+6. Ran them: `python -m pytest -v` → 2 passed, 1 failed. Read the error:
+   `assert None == '98765 43210'` = expected the number, got None.
+7. Marked the known bug with `@pytest.mark.xfail` so it doesn't hide new failures.
+   Result: 2 passed, 1 xfailed.
+8. Committed and pushed to GitHub.
+
+### Learned
+- A test is code that checks my code automatically, so I can change things without
+  fear of silently breaking what already worked.
+- `assert` means "this must be true"; pytest runs every function named `test_...`.
+- xfail = "I know this fails, it's on my to-do list." When it starts passing, I'll know the bug is fixed.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 4 (last of Module 0): write down the project's four contracts, and save the
+  list of installed libraries so the project can be rebuilt anywhere.
