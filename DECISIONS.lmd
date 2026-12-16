@@ -1,0 +1,23 @@
+# Decisions
+
+Every choice I make in this project, with the options I considered and why.
+
+## D-001: Work inside WSL, not plain Windows
+Date: 2026-12-16
+Options considered: plain Windows (PowerShell), WSL (Ubuntu running inside Windows)
+Chose: WSL
+Why: Docker and GitHub's automatic checks run on Linux, and most guides online use
+Linux commands. Using Linux from day one avoids "works on my laptop, fails on GitHub".
+Trade-off: one more layer to understand, and project files must stay inside WSL
+(~/projects), not on the C: drive, or things run slowly.
+Would change if: WSL keeps causing problems. Plain Windows would still work for most modules.
+
+## D-002: Make the GitHub repo public
+Date: 2026-12-16
+Options considered: public, private
+Chose: public
+Why: I want the project's history to show how it grew, session by session, with my own
+decisions and mistakes. That honest trail is worth more than a polished final version.
+Trade-off: early, unfinished code is visible to anyone.
+Would change if: I ever need to add something that shouldn't be public (I'd keep that
+out of the repo instead of making the whole repo private).

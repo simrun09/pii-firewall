@@ -43,3 +43,30 @@ venv gives this project its own separate set of libraries, so installing or upgr
 ### Next
 - Make the phone finder handle numbers written with spaces, like 98765 43210.
 - Put the project on GitHub (start of Session 2).
+
+
+## Session 2 - 2026-12-16
+
+Goal: put the project on GitHub.
+
+### Steps
+1. Started the session: `cd ~/projects/pii-firewall` and `source .venv/bin/activate`.
+2. Installed GitHub's terminal tool: `sudo apt install gh`.
+3. Logged in: `gh auth login` → already logged in as simrun09.
+4. Created the repo and uploaded my commits in one go:
+   `gh repo create pii-firewall --public --source=. --push`
+5. Opened it in the browser to check: `gh repo view --web`.
+6. Wrote DECISIONS.md with my first two decisions (WSL, public repo).
+
+### Learned
+- git is the save history on my computer; GitHub is an online copy of that history.
+- `origin` is the nickname for my GitHub copy.
+- The everyday loop: `git add .` (pack the box) → `git commit -m "..."` (seal and label it,
+  saved locally) → `git push` (send it to GitHub).
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 3: set up the project's folder structure and write my first automated test.
+- Still pending from Session 1: make the phone finder handle numbers with spaces (Module 2).
