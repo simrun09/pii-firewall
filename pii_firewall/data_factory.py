@@ -1,6 +1,8 @@
 from faker import Faker
 import random
 import string
+import json
+
 
 fake = Faker("en_IN")
 
@@ -84,8 +86,28 @@ def make_trick_case():
     return {"text": random.choice(TRICK_SENTENCES), "expected": []}
 
 
+def build_cases(seed=42):
+    random.seed(seed)
+    Faker.seed(seed)
+
+    cases = []
+    for kind in ["PHONE", "EMAIL", "PAN"]:
+        for _ in range(60):
+            cases.append(make_case(kind))
+    for sentence in TRICK_SENTENCES:
+        cases.append({"text": sentence, "expected": []})
+
+    random.shuffle(cases)
+    return cases
+
+
+def save_cases(cases, path):
+    with open(path, "w") as f:
+        for case in cases:
+            f.write(json.dumps(case) + "\n")
+
 
 if __name__ == "__main__":
-    for kind in ["PHONE", "EMAIL", "PAN"]:
-        print(make_case(kind))
-    print(make_trick_case())
+    cases = build_cases()
+    save_cases(cases, "data/test_cases.jsonl")
+    print(f"Saved {len(cases)} test cases to data/test_cases.jsonl")
