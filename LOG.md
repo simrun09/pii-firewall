@@ -293,3 +293,35 @@ Nothing for now.
 ### Next
 - Session 9: fix the three known bugs by improving the phone pattern, one at a time,
   and watch each xfail flip.
+
+
+## Session 9 - 2026-12-17
+
+Goal: fix the three known phone bugs.
+
+### Steps
+1. Fix 1, boundaries: added `(?<!\d)` before and `(?!\d)` after the pattern
+   ("no digit right before / right after"). The order ID test XPASSed → removed its xfail.
+   Side effect: +91 numbers went from "wrong number" to "not found at all".
+2. Fix 2, the space: split the 10 digits into `[6-9]\d{4} ?\d{5}`.
+   The `?` makes the space optional. The spaces test XPASSed.
+3. Fix 3, prefixes: added `(?:\+91 ?|0)?` at the front (optional "+91" or "0").
+   The country code test XPASSed. Removed the last xfail lines.
+4. Rewrote the pattern in verbose mode (re.VERBOSE) with a comment on every line.
+   In verbose mode, plain spaces are ignored, so a real space is written as `\ `.
+5. pytest: 13 passed, all known bugs fixed. Committed and pushed.
+
+### Learned
+- Regex is built from small blocks: `\d`, `[6-9]`, `{n}`, `?` (optional),
+  `(?:A|B)` (A or B), lookarounds `(?<!\d)` / `(?!\d)` (check a neighbour without
+  including it).
+- Fix one bug at a time and run the tests after each, so I know which change did what.
+- XPASS = a test I expected to fail now passes → the bug is fixed → remove the xfail
+  marker so the test guards against it from now on.
+- A readable pattern with comments is worth it: tests proved the rewrite behaves the same.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 10: detectors for email and PAN (each with its own pattern and tests).

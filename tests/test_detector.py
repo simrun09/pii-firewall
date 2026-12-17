@@ -20,20 +20,17 @@ def test_finds_two_numbers():
     assert findings[1]["text"] == "8765432109"
 
 
-@pytest.mark.xfail(reason="Numbers with spaces not handled yet")
 def test_finds_number_with_spaces():
     assert find_phones("Call me at 98765 43210") == [
         {"type": "PHONE", "start": 11, "end": 22, "text": "98765 43210"}
     ]
 
 
-@pytest.mark.xfail(reason="Grabs the 9 from +91")
 def test_finds_number_with_country_code():
     assert find_phones("Call +919922043755 now") == [
         {"type": "PHONE", "start": 5, "end": 18, "text": "+919922043755"}
     ]
 
 
-@pytest.mark.xfail(reason="Finds a phone inside a longer order ID")
 def test_ignores_long_order_ids():
     assert find_phones("Your order 784930217465 has shipped.") == []
