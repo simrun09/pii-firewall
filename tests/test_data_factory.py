@@ -1,7 +1,9 @@
 import pytest
 from pii_firewall.data_factory import TRICK_SENTENCES, build_cases, make_case, make_trick_case
 
-@pytest.mark.parametrize("kind", ["PHONE", "EMAIL", "PAN"])
+
+
+@pytest.mark.parametrize("kind", ["PHONE", "EMAIL", "PAN", "AADHAAR"])
 def test_positions_point_at_the_planted_value(kind):
     for _ in range(200):
         case = make_case(kind)

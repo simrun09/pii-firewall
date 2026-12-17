@@ -1,6 +1,8 @@
 import pytest
 
 from pii_firewall.detector import detect
+from pii_firewall.checksums import verhoeff_check_digit 
+from pii_firewall.data_factory import make_aadhaar
 
 
 def test_finds_plain_number():
@@ -69,3 +71,26 @@ def test_findings_are_in_text_order():
     findings = detect("PAN ABCPK1234D, call 9876543210")
     assert findings[0]["type"] == "PAN"
     assert findings[1]["type"] == "PHONE"
+
+
+def test_finds_valid_aadhaar_numbers():
+    for _ in range(100):
+        aadhaar = make_aadhaar()
+        findings = detect(f"Aadhaar {aadhaar} is linked")
+        assert findings[0]["type"] == "AADHAAR"
+        assert findings[0]["text"] == aadhaar
+
+
+def test_ignores_12_digits_with_wrong_check_digit():
+    aadhaar = make_aadhaar().replace(" ", "")
+    wrong_last = str((int(aadhaar[-1]) + 1) % 10)
+    broken = aadhaar[:-1] + wrong_last
+    assert detect(f"Number {broken} here") == []
+
+
+def test_plus91_number_is_phone_not_aadhaar():
+    digits = "91987654321"
+    number = "+" + digits + verhoeff_check_digit(digits)
+    findings = detect(f"Call {number} now")
+    assert len(findings) == 1
+    assert findings[0]["type"] == "PHONE"

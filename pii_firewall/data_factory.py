@@ -1,8 +1,8 @@
 from faker import Faker
+from pii_firewall.checksums import verhoeff_check_digit
 import random
 import string
 import json
-
 
 fake = Faker("en_IN")
 
@@ -29,6 +29,18 @@ def make_pan():
     return series + "P" + surname_letter + number + check
 
 
+def make_aadhaar():
+    first = random.choice("23456789")
+    middle = "".join(random.choices("0123456789", k=10))
+    digits = first + middle + verhoeff_check_digit(first + middle)
+
+    formats = [
+        digits,                                              # 234567890123
+        digits[:4] + " " + digits[4:8] + " " + digits[8:],   # 2345 6789 0123
+    ]
+    return random.choice(formats)
+
+
 SENTENCES = {
     "PHONE": [
         ("Please call me at ", " after 6pm."),
@@ -45,12 +57,18 @@ SENTENCES = {
         ("PAN number: ", ", please verify."),
         ("Please update PAN ", " in your records."),
     ],
+        "AADHAAR": [
+        ("My Aadhaar number is ", " for verification."),
+        ("Aadhaar: ", ", please link it to my account."),
+        ("Please update Aadhaar ", " in the records."),
+    ],
 }
 
 MAKERS = {
     "PHONE": make_mobile,
     "EMAIL": fake.email,
     "PAN": make_pan,
+    "AADHAAR": make_aadhaar,
 }
 
 

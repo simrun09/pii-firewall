@@ -361,4 +361,40 @@ Nothing for now.
 ### Next
 - Session 11: Aadhaar numbers, and the Verhoeff checksum that separates real-looking
   Aadhaar numbers from random 12-digit numbers.
-  
+
+
+## Session 11 - 2026-12-17
+
+Goal: detect Aadhaar numbers, using their built-in check digit to avoid false alarms.
+
+### Steps
+1. Learned about check digits: Aadhaar's last digit is calculated from the first 11
+   with the Verhoeff formula. It catches every single-digit typo and swapped neighbours.
+2. Wrote `pii_firewall/checksums.py`: the published Verhoeff tables, `is_valid_verhoeff()`
+   and `verhoeff_check_digit()`. Tested against the published example (236 → check digit 3).
+   5 tests, all passed first time.
+3. Added AADHAAR_PATTERN (12 digits, first digit 2-9, optional spaces in groups of 4,
+   not right after a digit or a +). Without the checksum, my order-ID trick test went RED:
+   784930217465 was reported as an Aadhaar. The trick messages caught the false alarm.
+4. Added VALIDATORS: for AADHAAR, a match only counts if the check digit is valid.
+5. Bug: the checksum didn't seem to run (2 tests still red). Cause: ____________
+   Debugged by checking the validator alone first (is_valid_aadhaar), then the loop.
+6. Added make_aadhaar() to the factory (valid fake numbers, with or without spaces)
+   and 3 detector tests: 100 valid numbers found, wrong check digit rejected,
+   a +91 phone whose digits also pass the Aadhaar check is still only a PHONE.
+7. pytest: 29 passed. Committed and pushed.
+
+### Learned
+- A check digit lets a number verify itself, so a shape alone isn't enough to call
+  something an Aadhaar. A random 12-digit number passes by accident only ~1 in 10 times.
+- `%` is the remainder ("wraps around", like a clock). `enumerate` gives position + item.
+- `dict.get(key)` returns None instead of crashing when the key is missing.
+- `continue` skips the rest of this loop round and goes to the next item.
+- Debugging = narrowing down: test the smallest piece alone first, then the code around it.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 12 (last of Module 2): credit/debit card numbers with the Luhn check digit,
+  UPI IDs, and rebuilding the dataset to include the new types.
