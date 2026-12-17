@@ -437,3 +437,45 @@ including the email-with-phone case from Session 10).
 ### Next
 - Session 13 (last of Module 2): decide D-004 and fix overlaps, add UPI IDs, rebuild
   the dataset with all types.
+
+
+## Session 13 - 2026-12-17
+
+Goal: fix overlapping findings (D-004), add UPI IDs, rebuild the dataset. Last of Module 2.
+
+### Steps
+1. Implemented D-004 in detect(): sort findings longest first (ties: earliest start),
+   keep each one unless it overlaps one already kept, then sort back into text order.
+   Two findings overlap if each starts before the other ends.
+2. The card test XPASSed (overlap bug fixed). Removed its xfail. Marked the overlap
+   item in PARKING_LOT.md as done.
+3. D-005: detect UPI IDs by shape (handle @ letters, NOT followed by ".letters"),
+   not by a list of bank handles.
+4. Added UPI_PATTERN, make_upi() (username or phone number @ a real-looking handle),
+   and tests: UPI with a name, at the end of a sentence, a phone-number UPI, an email
+   that must not be a UPI, 100 generated UPI IDs.
+5. Rebuilt the dataset: 6 types x 30 cases + 20 trick sentences = 200.
+6. pytest: 47 passed. Committed and pushed.
+
+### Learned
+- Overlap check: A overlaps B if A.start < B.end and B.start < A.end.
+  Touching (one ends where the other starts) is not overlapping.
+- Sorting by a pair, e.g. (-length, start): sorts by the first, uses the second for ties.
+  The minus sign makes the longest come first.
+- `sorted()` returns a new sorted list; `.sort()` sorts the list in place.
+- Two lookaheads in a row must BOTH be true.
+- A good general rule handles cases I didn't design it for:
+  9876543210@ybl matches both PHONE and UPI, and the overlap rule keeps the UPI.
+
+### Confused about
+Nothing for now.
+
+### Module 2 complete
+The detector finds PHONE, EMAIL, PAN, AADHAAR (Verhoeff), CARD (Luhn) and UPI,
+handles overlaps, and every case is covered by tests.
+
+### Next
+- Module 3, the scorecard: run detect() on all 200 test cases and get real numbers
+  (recall and precision per type). That's Milestone 1.
+
+  
