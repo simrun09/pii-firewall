@@ -1,0 +1,66 @@
+import json
+
+from pii_firewall.detector import detect
+
+
+def load_cases(path):
+    cases = []
+    with open(path) as f:
+        for line in f:
+            cases.append(json.loads(line))
+    return cases
+
+
+def as_key(finding):
+    return (finding["type"], finding["start"], finding["end"])
+
+
+def score(cases):
+    caught = 0
+    planted_total = 0
+    found_total = 0
+    missed = []
+    false_alarms = []
+
+    for case in cases:
+        planted = set()
+        for finding in case["expected"]:
+            planted.add(as_key(finding))
+
+        found = set()
+        for finding in detect(case["text"]):
+            found.add(as_key(finding))
+
+        caught += len(planted & found)
+        planted_total += len(planted)
+        found_total += len(found)
+
+        for key in planted - found:
+            missed.append((case["text"], key))
+        for key in found - planted:
+            false_alarms.append((case["text"], key))
+
+    return {
+        "recall": caught / planted_total,
+        "precision": caught / found_total if found_total else 1.0,
+        "caught": caught,
+        "planted": planted_total,
+        "found": found_total,
+        "missed": missed,
+        "false_alarms": false_alarms,
+    }
+
+
+if __name__ == "__main__":
+    result = score(load_cases("data/test_cases.jsonl"))
+
+    print(f"Recall:    {result['recall']:.1%}  ({result['caught']} of {result['planted']} planted)")
+    print(f"Precision: {result['precision']:.1%}  ({result['caught']} of {result['found']} found)")
+
+    print(f"\nMissed ({len(result['missed'])}):")
+    for text, key in result["missed"]:
+        print(f"  {key}  in: {text}")
+
+    print(f"\nFalse alarms ({len(result['false_alarms'])}):")
+    for text, key in result["false_alarms"]:
+        print(f"  {key}  in: {text}")
