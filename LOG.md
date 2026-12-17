@@ -144,3 +144,42 @@ It doesn't follow contract 1 yet. Fixing that is the first job in Module 2.
 ### Next
 - Module 1, Session 5: start the fake data factory (generate test messages with fake
   Indian names, phones and PANs, where we know exactly where each one is).
+
+
+
+  ## Session 5 - 2026-12-16 / 17
+
+Goal: start the fake data factory (Module 1).
+
+### Steps
+1. Installed Faker: `pip install faker`.
+2. Explored it in interactive mode with `Faker("en_IN")`: names, emails, phone numbers.
+3. Noticed Faker's phone numbers come in many formats, some not even mobiles
+   (e.g. 3813112043, 06805287937, +910138174066).
+4. Tried my detector on `+919922043755` → it returned `9199220437`, a WRONG number.
+   It grabbed the 9 from +91. Added this as an xfail test.
+5. Decided to detect mobiles only (D-003) and parked landlines.
+6. Wrote `pii_firewall/data_factory.py`:
+   - `make_mobile()`: a random mobile in one of 5 real-world formats
+   - `make_phone_case()`: plants that mobile into a sentence and records exactly where
+     it is (start = length of the text before it), in the contract 2 shape
+7. Ran it directly: `python -m pii_firewall.data_factory` → 5 printed test cases.
+8. Wrote a test that makes 200 cases and checks `text[start:end]` is the planted phone.
+9. pytest: 3 passed, 2 xfailed.
+10. Updated requirements.txt with `pip freeze > requirements.txt`, committed and pushed.
+
+### Learned
+- Fake data lets me test a privacy tool without using anyone's real details.
+- If I build the sentence myself, I know exactly where the personal data is: like hiding
+  Easter eggs myself, so I know where every egg is.
+- Test sentences must not contain extra personal data (like a name) that isn't marked
+  as expected, or the scorecard would be wrong later.
+- Don't trust a tool blindly: Faker's "Indian phones" weren't all mobiles.
+- When I find a bug, the first step is writing a test that shows it.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 6: make test cases for more types (email, PAN), and messages with NO personal
+  data in them (to catch false alarms).
