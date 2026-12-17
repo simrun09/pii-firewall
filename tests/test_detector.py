@@ -13,3 +13,7 @@ def test_returns_none_when_no_number():
 def test_finds_number_with_spaces():
     assert find_phone("Call me at 98765 43210") == "98765 43210"
 
+
+@pytest.mark.xfail(reason="Grabs the 9 from +91 - fix in Module 2")
+def test_finds_number_with_country_code():
+    assert find_phone("Call +919922043755 now") == "+919922043755"
