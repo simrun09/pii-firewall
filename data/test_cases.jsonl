@@ -1,200 +1,200 @@
-{"text": "Please call me at +91 8413982250 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 32, "text": "+91 8413982250"}]}
-{"text": "My email is urvashikibe@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 35, "text": "urvashikibe@example.com"}]}
-{"text": "You can reach the team at kabirsoman@example.net for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 48, "text": "kabirsoman@example.net"}]}
-{"text": "Server IP 192.168.1.45 is down since 10:15.", "expected": []}
-{"text": "My number is +917756343432, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 26, "text": "+917756343432"}]}
-{"text": "My number is 90378 94756, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 24, "text": "90378 94756"}]}
-{"text": "Please call me at 71452 84257 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "71452 84257"}]}
-{"text": "My number is 76635 89792, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 24, "text": "76635 89792"}]}
-{"text": "My number is 07243677899, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 24, "text": "07243677899"}]}
-{"text": "You can reach the team at sudiksha52@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 48, "text": "sudiksha52@example.com"}]}
-{"text": "Your bill total is Rs 98,765.43.", "expected": []}
-{"text": "Call the toll-free helpline 1800 123 4567.", "expected": []}
-{"text": "Send the invoice to alkadewan@example.org by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 41, "text": "alkadewan@example.org"}]}
-{"text": "My PAN is ZPJPS5148L for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "ZPJPS5148L"}]}
-{"text": "PAN number: NYBPZ9636A, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "NYBPZ9636A"}]}
-{"text": "IFSC code for the branch is SBIN0001234.", "expected": []}
-{"text": "You can reach the team at aishani07@example.net for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 47, "text": "aishani07@example.net"}]}
-{"text": "Please call me at 7757453914 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "7757453914"}]}
-{"text": "My email is vrinda01@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 32, "text": "vrinda01@example.com"}]}
-{"text": "My PAN is DZWPX6385C for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "DZWPX6385C"}]}
-{"text": "My PAN is JLEPJ7750B for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "JLEPJ7750B"}]}
-{"text": "PAN number: KEJPY4402E, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "KEJPY4402E"}]}
-{"text": "PAN number: NLHPS4894N, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "NLHPS4894N"}]}
-{"text": "My number is 8782005936, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 23, "text": "8782005936"}]}
-{"text": "Send the invoice to umangbhatt@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 42, "text": "umangbhatt@example.com"}]}
-{"text": "Please update PAN CLHPV5532T in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "CLHPV5532T"}]}
-{"text": "Please call me at 09454249568 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "09454249568"}]}
-{"text": "Send the invoice to janaki93@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 40, "text": "janaki93@example.net"}]}
-{"text": "For delivery updates contact 8053749181 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 39, "text": "8053749181"}]}
-{"text": "For delivery updates contact 09426077141 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "09426077141"}]}
-{"text": "For delivery updates contact +918697485329 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 42, "text": "+918697485329"}]}
-{"text": "For delivery updates contact 60227 68040 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "60227 68040"}]}
-{"text": "You can reach the team at zmall@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 43, "text": "zmall@example.org"}]}
+{"text": "Please update PAN MBVPM9568Y in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "MBVPM9568Y"}]}
 {"text": "Flight AI 6789 departs at 10:45.", "expected": []}
-{"text": "Please update PAN JTOPZ4576V in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "JTOPZ4576V"}]}
-{"text": "Your order 784930217465 has shipped.", "expected": []}
-{"text": "Please update PAN XBVPC4731B in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "XBVPC4731B"}]}
-{"text": "My number is 08193008687, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 24, "text": "08193008687"}]}
-{"text": "Please call me at 7674039598 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "7674039598"}]}
-{"text": "PAN number: SVPPV4153R, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "SVPPV4153R"}]}
-{"text": "Please update PAN SKMPP2539Q in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "SKMPP2539Q"}]}
-{"text": "My PAN is LIIPY4596R for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "LIIPY4596R"}]}
-{"text": "My email is priya96@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 31, "text": "priya96@example.com"}]}
-{"text": "PAN number: QLGPJ1342S, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "QLGPJ1342S"}]}
-{"text": "PAN number: RXMPJ6143S, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "RXMPJ6143S"}]}
-{"text": "My PAN is IBJPN1557F for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "IBJPN1557F"}]}
-{"text": "You can reach the team at samiazad@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 46, "text": "samiazad@example.org"}]}
-{"text": "My email is narayananekavir@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 39, "text": "narayananekavir@example.net"}]}
-{"text": "Please update PAN LUCPU6772O in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "LUCPU6772O"}]}
-{"text": "Send the invoice to ladliagate@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 42, "text": "ladliagate@example.com"}]}
-{"text": "Send the invoice to turvi31@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 39, "text": "turvi31@example.com"}]}
-{"text": "Send the invoice to kakardivya@example.org by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 42, "text": "kakardivya@example.org"}]}
-{"text": "Please call me at 9026831067 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "9026831067"}]}
-{"text": "The parcel with tracking number 1Z999AA10123456784 is delayed.", "expected": []}
-{"text": "Please call me at +91 6577442871 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 32, "text": "+91 6577442871"}]}
-{"text": "Please call me at +919650551302 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 31, "text": "+919650551302"}]}
-{"text": "My email is ojasray@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 31, "text": "ojasray@example.com"}]}
-{"text": "Please call me at 9073988827 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "9073988827"}]}
-{"text": "PAN number: ANLPV7236L, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "ANLPV7236L"}]}
-{"text": "Please call me at 60629 80262 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "60629 80262"}]}
-{"text": "For delivery updates contact 7739254509 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 39, "text": "7739254509"}]}
-{"text": "The meeting is at 9:30 in room 204.", "expected": []}
-{"text": "Send the invoice to bpandya@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 39, "text": "bpandya@example.com"}]}
-{"text": "My number is +918982337100, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 26, "text": "+918982337100"}]}
-{"text": "Please call me at +91 7392744995 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 32, "text": "+91 7392744995"}]}
-{"text": "You can reach the team at bedialexander@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 51, "text": "bedialexander@example.org"}]}
-{"text": "For delivery updates contact +91 7635024564 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 43, "text": "+91 7635024564"}]}
-{"text": "Send the invoice to prandhawa@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 41, "text": "prandhawa@example.com"}]}
-{"text": "India won by 7 wickets, chasing 245 in 46.3 overs.Pincode 560034, Koramangala, Bengaluru.", "expected": []}
-{"text": "My email is uaggarwal@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 33, "text": "uaggarwal@example.net"}]}
-{"text": "For delivery updates contact 9244063480 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 39, "text": "9244063480"}]}
-{"text": "Send the invoice to pahaloak@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 40, "text": "pahaloak@example.com"}]}
-{"text": "PAN number: FPTPU0964S, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "FPTPU0964S"}]}
-{"text": "You can reach the team at radhakrishnanfarhan@example.net for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 57, "text": "radhakrishnanfarhan@example.net"}]}
-{"text": "You can reach the team at xiti28@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 44, "text": "xiti28@example.org"}]}
-{"text": "My email is liamchaudry@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 35, "text": "liamchaudry@example.net"}]}
-{"text": "My number is +919229836394, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 26, "text": "+919229836394"}]}
-{"text": "PAN number: LRTPR4714D, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "LRTPR4714D"}]}
-{"text": "My number is +91 6098998142, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 27, "text": "+91 6098998142"}]}
-{"text": "Send the invoice to omadan@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 38, "text": "omadan@example.net"}]}
-{"text": "Your OTP will expire in 5 minutes, do not share it.", "expected": []}
-{"text": "Send the invoice to suhani46@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 40, "text": "suhani46@example.net"}]}
-{"text": "Please call me at +916242635395 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 31, "text": "+916242635395"}]}
-{"text": "My email is tanveernayar@example.org, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 36, "text": "tanveernayar@example.org"}]}
-{"text": "My PAN is MQUPS0534B for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "MQUPS0534B"}]}
-{"text": "PAN number: ICEPN6298R, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "ICEPN6298R"}]}
-{"text": "You can reach the team at raksha87@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 46, "text": "raksha87@example.org"}]}
-{"text": "Please call me at +917202514640 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 31, "text": "+917202514640"}]}
-{"text": "You can reach the team at bdey@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 42, "text": "bdey@example.org"}]}
-{"text": "Send the invoice to kaulharrison@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 44, "text": "kaulharrison@example.com"}]}
-{"text": "You can reach the team at zkala@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 43, "text": "zkala@example.org"}]}
-{"text": "For delivery updates contact 67135 95939 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "67135 95939"}]}
-{"text": "My PAN is AHFPE7214N for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "AHFPE7214N"}]}
-{"text": "You can reach the team at bakshianvi@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 48, "text": "bakshianvi@example.org"}]}
-{"text": "My PAN is BUGPT6688R for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "BUGPT6688R"}]}
-{"text": "Please update PAN XLVPU1659O in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "XLVPU1659O"}]}
-{"text": "You can reach the team at raigunbir@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 47, "text": "raigunbir@example.com"}]}
-{"text": "My number is +916828437201, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 26, "text": "+916828437201"}]}
-{"text": "Please update PAN HKDPB3408E in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "HKDPB3408E"}]}
-{"text": "Sensex closed at 81,765.32, up 1.2%.", "expected": []}
-{"text": "Please update PAN JXQPB3118O in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "JXQPB3118O"}]}
-{"text": "My PAN is KVKPX0463E for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "KVKPX0463E"}]}
-{"text": "My email is ektabhalla@example.org, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 34, "text": "ektabhalla@example.org"}]}
-{"text": "Send the invoice to rbhagat@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 39, "text": "rbhagat@example.net"}]}
-{"text": "My number is 69263 95919, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 24, "text": "69263 95919"}]}
-{"text": "You can reach the team at bhatneha@example.net for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 46, "text": "bhatneha@example.net"}]}
-{"text": "Please update PAN WWHPZ8372A in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "WWHPZ8372A"}]}
-{"text": "PAN number: OZHPV3087B, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "OZHPV3087B"}]}
-{"text": "For delivery updates contact +91 8551245247 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 43, "text": "+91 8551245247"}]}
-{"text": "For delivery updates contact 7139656872 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 39, "text": "7139656872"}]}
-{"text": "For delivery updates contact +91 7671024392 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 43, "text": "+91 7671024392"}]}
-{"text": "PAN number: RSRPE6963O, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "RSRPE6963O"}]}
-{"text": "Please update PAN LYOPU9393O in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "LYOPU9393O"}]}
-{"text": "My email is karpethomas@example.org, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 35, "text": "karpethomas@example.org"}]}
-{"text": "My PAN is CWQPH4526O for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "CWQPH4526O"}]}
-{"text": "PAN number: CZXPO9619J, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "CZXPO9619J"}]}
-{"text": "My email is contractoramara@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 39, "text": "contractoramara@example.net"}]}
-{"text": "You can reach the team at aryasunder@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 48, "text": "aryasunder@example.org"}]}
-{"text": "My PAN is RMQPR3666O for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "RMQPR3666O"}]}
-{"text": "My PAN is NFUPL7882E for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "NFUPL7882E"}]}
-{"text": "Please update PAN ZICPO0901U in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "ZICPO0901U"}]}
-{"text": "Please call me at +917178619734 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 31, "text": "+917178619734"}]}
-{"text": "You can reach the team at yashgade@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 46, "text": "yashgade@example.com"}]}
-{"text": "PAN number: AXWPS4462M, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "AXWPS4462M"}]}
-{"text": "Please update PAN TVXPY7636T in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "TVXPY7636T"}]}
-{"text": "My PAN is EQRPI4464G for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "EQRPI4464G"}]}
-{"text": "Invoice INV-2024-00981 is attached.", "expected": []}
-{"text": "PAN number: VBWPC6545Z, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "VBWPC6545Z"}]}
-{"text": "For delivery updates contact +916652614498 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 42, "text": "+916652614498"}]}
-{"text": "Please call me at 06680319147 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "06680319147"}]}
-{"text": "Send the invoice to shaurya41@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 41, "text": "shaurya41@example.net"}]}
-{"text": "Please call me at 72955 70558 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "72955 70558"}]}
-{"text": "For delivery updates contact 09858742267 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "09858742267"}]}
-{"text": "For delivery updates contact 75797 62660 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "75797 62660"}]}
-{"text": "Please call me at +91 6406015391 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 32, "text": "+91 6406015391"}]}
-{"text": "Please call me at 08044438411 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "08044438411"}]}
-{"text": "PAN number: LSDPU6215R, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "LSDPU6215R"}]}
-{"text": "Booking reference 9845XQ27 confirmed for 18-12-2026.My PNR is 1234567890, please check the status.", "expected": []}
-{"text": "For delivery updates contact +91 9221115712 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 43, "text": "+91 9221115712"}]}
-{"text": "Please call me at 71011 65267 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "71011 65267"}]}
-{"text": "Please update PAN OPRPW2173K in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "OPRPW2173K"}]}
-{"text": "My PAN is RQPPA0397G for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "RQPPA0397G"}]}
-{"text": "Please call me at 63481 36760 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "63481 36760"}]}
-{"text": "My email is yashica93@example.org, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 33, "text": "yashica93@example.org"}]}
-{"text": "Please update PAN MXJPV7619E in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "MXJPV7619E"}]}
-{"text": "Send the invoice to ggupta@example.org by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 38, "text": "ggupta@example.org"}]}
-{"text": "Please call me at 98769 60826 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "98769 60826"}]}
-{"text": "PAN card applications open on Monday.", "expected": []}
-{"text": "For delivery updates contact +919095776306 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 42, "text": "+919095776306"}]}
-{"text": "My PAN is DNFPR8808B for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "DNFPR8808B"}]}
-{"text": "You can reach the team at chadavedika@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 49, "text": "chadavedika@example.org"}]}
-{"text": "Please update PAN NHEPP9288O in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "NHEPP9288O"}]}
-{"text": "My PAN is BHQPR7352Q for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "BHQPR7352Q"}]}
-{"text": "Contact support through the help section of the app.", "expected": []}
-{"text": "My PAN is VOPPH3190E for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "VOPPH3190E"}]}
-{"text": "For delivery updates contact +91 8619563651 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 43, "text": "+91 8619563651"}]}
-{"text": "Send the invoice to devikarastogi@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 45, "text": "devikarastogi@example.net"}]}
-{"text": "Send the invoice to muttinandini@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 44, "text": "muttinandini@example.com"}]}
-{"text": "Send the invoice to isaac46@example.org by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 39, "text": "isaac46@example.org"}]}
-{"text": "For delivery updates contact 82102 48046 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "82102 48046"}]}
-{"text": "PAN number: QYHPW3498D, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "QYHPW3498D"}]}
-{"text": "Please call me at 6800849550 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "6800849550"}]}
-{"text": "My PAN is ZEYPO8908H for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "ZEYPO8908H"}]}
-{"text": "My number is +91 6591145537, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 27, "text": "+91 6591145537"}]}
-{"text": "My PAN is GDKPD7475D for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "GDKPD7475D"}]}
-{"text": "Send the invoice to issaconi@example.org by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 40, "text": "issaconi@example.org"}]}
-{"text": "Train 12627 Karnataka Express, PNR status confirmed.", "expected": []}
-{"text": "My email is alkawable@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 33, "text": "alkawable@example.net"}]}
-{"text": "My PAN is PTCPJ3427L for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "PTCPJ3427L"}]}
-{"text": "My number is +916871223685, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 26, "text": "+916871223685"}]}
-{"text": "You can reach the team at lakshitupadhyay@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 53, "text": "lakshitupadhyay@example.com"}]}
-{"text": "Please call me at 9781151148 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "9781151148"}]}
-{"text": "You can reach the team at battaimaran@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 49, "text": "battaimaran@example.org"}]}
-{"text": "Model number SM-A546E is out of stock.", "expected": []}
-{"text": "Please update PAN YORPN3678X in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "YORPN3678X"}]}
-{"text": "For delivery updates contact 08363842005 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "08363842005"}]}
-{"text": "My PAN is OUCPA1375A for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "OUCPA1375A"}]}
-{"text": "PAN number: PNKPJ7270U, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "PNKPJ7270U"}]}
-{"text": "You can reach the team at pahalbhatt@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 48, "text": "pahalbhatt@example.com"}]}
-{"text": "You can reach the team at bhargavaveer@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 50, "text": "bhargavaveer@example.org"}]}
-{"text": "My email is ikakar@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 30, "text": "ikakar@example.net"}]}
-{"text": "My email is bathvedant@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 34, "text": "bathvedant@example.com"}]}
-{"text": "My email is wriddhish03@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 35, "text": "wriddhish03@example.net"}]}
-{"text": "You can reach the team at neel88@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 44, "text": "neel88@example.org"}]}
-{"text": "My number is 72022 35126, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 24, "text": "72022 35126"}]}
-{"text": "My PAN is ZWLPD4900T for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "ZWLPD4900T"}]}
-{"text": "PAN number: YQXPP8006J, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "YQXPP8006J"}]}
-{"text": "My PAN is TLCPU7112A for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "TLCPU7112A"}]}
+{"text": "Please update PAN FPVPH1786D in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "FPVPH1786D"}]}
+{"text": "Please update PAN JAJPY3885X in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "JAJPY3885X"}]}
+{"text": "Charge my card 4912-7557-5686-5117 for the order.", "expected": [{"type": "CARD", "start": 15, "end": 34, "text": "4912-7557-5686-5117"}]}
+{"text": "Charge my card 4079-5639-3760-6338 for the order.", "expected": [{"type": "CARD", "start": 15, "end": 34, "text": "4079-5639-3760-6338"}]}
+{"text": "Please update PAN LWEPI3237M in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "LWEPI3237M"}]}
+{"text": "Please update Aadhaar 7592 9625 6707 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 36, "text": "7592 9625 6707"}]}
+{"text": "My email is muttinandini@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 36, "text": "muttinandini@example.com"}]}
+{"text": "Please refund to card 5352 5471 6858 4848 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5352 5471 6858 4848"}]}
+{"text": "Pay aadinaik@oksbi for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 18, "text": "aadinaik@oksbi"}]}
+{"text": "My Aadhaar number is 524795211216 for verification.", "expected": [{"type": "AADHAAR", "start": 21, "end": 33, "text": "524795211216"}]}
 {"text": "Please send the report to the main office.", "expected": []}
-{"text": "You can reach the team at ikbal33@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 45, "text": "ikbal33@example.org"}]}
-{"text": "Tracking ID: 8812345678901234", "expected": []}
-{"text": "My email is kamdarviraj@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 35, "text": "kamdarviraj@example.net"}]}
-{"text": "For delivery updates contact 07516851319 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "07516851319"}]}
-{"text": "Please call me at +919560481234 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 31, "text": "+919560481234"}]}
-{"text": "PAN number: AWOPM0790Q, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "AWOPM0790Q"}]}
-{"text": "Please update PAN JYWPW2384K in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "JYWPW2384K"}]}
-{"text": "My number is 8927236237, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 23, "text": "8927236237"}]}
-{"text": "Apple launched a new phone today.", "expected": []}
-{"text": "My email is hsidhu@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 30, "text": "hsidhu@example.com"}]}
+{"text": "PAN number: WGMPT6343P, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "WGMPT6343P"}]}
+{"text": "Invoice INV-2024-00981 is attached.", "expected": []}
+{"text": "Please call me at 71452 84257 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "71452 84257"}]}
+{"text": "Please call me at +91 8413982250 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 32, "text": "+91 8413982250"}]}
+{"text": "Please refund to card 5490-4464-9006-0267 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5490-4464-9006-0267"}]}
+{"text": "PAN number: RNUPZ7626T, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "RNUPZ7626T"}]}
 {"text": "Please call me at 6089585113 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "6089585113"}]}
+{"text": "The meeting is at 9:30 in room 204.", "expected": []}
+{"text": "My number is 8927236237, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 23, "text": "8927236237"}]}
+{"text": "Tracking ID: 8812345678901234", "expected": []}
+{"text": "Pay 6526952045@oksbi for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 20, "text": "6526952045@oksbi"}]}
+{"text": "Please update Aadhaar 262622097711 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 34, "text": "262622097711"}]}
+{"text": "Train 12627 Karnataka Express, PNR status confirmed.", "expected": []}
+{"text": "Please update Aadhaar 4295 6184 8545 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 36, "text": "4295 6184 8545"}]}
+{"text": "Please call me at +91 6577442871 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 32, "text": "+91 6577442871"}]}
+{"text": "Card number: 5806 2744 4931 6377, expiry next year.", "expected": [{"type": "CARD", "start": 13, "end": 32, "text": "5806 2744 4931 6377"}]}
+{"text": "Send the invoice to janaki93@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 40, "text": "janaki93@example.net"}]}
+{"text": "My PAN is VHUPP6202I for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "VHUPP6202I"}]}
+{"text": "Send the money to 6471705949@apl on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 32, "text": "6471705949@apl"}]}
+{"text": "Charge my card 4827752995718136 for the order.", "expected": [{"type": "CARD", "start": 15, "end": 31, "text": "4827752995718136"}]}
+{"text": "PAN number: TVGPC4709H, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "TVGPC4709H"}]}
+{"text": "Pay 6848773451@okhdfcbank for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 25, "text": "6848773451@okhdfcbank"}]}
+{"text": "You can reach the team at tanveernayar@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 50, "text": "tanveernayar@example.org"}]}
+{"text": "Send the money to 9501344653@oksbi on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 34, "text": "9501344653@oksbi"}]}
+{"text": "Apple launched a new phone today.", "expected": []}
+{"text": "Please update Aadhaar 862914220897 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 34, "text": "862914220897"}]}
+{"text": "Send the invoice to yashgade@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 40, "text": "yashgade@example.com"}]}
+{"text": "Please call me at +91 7392744995 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 32, "text": "+91 7392744995"}]}
+{"text": "My email is samiazad@example.org, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 32, "text": "samiazad@example.org"}]}
+{"text": "Charge my card 5246 0905 5953 4692 for the order.", "expected": [{"type": "CARD", "start": 15, "end": 34, "text": "5246 0905 5953 4692"}]}
+{"text": "Please update Aadhaar 690723155712 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 34, "text": "690723155712"}]}
+{"text": "PAN number: BRIPK6195V, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "BRIPK6195V"}]}
+{"text": "Your bill total is Rs 98,765.43.", "expected": []}
+{"text": "Please update PAN WBKPU5733E in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "WBKPU5733E"}]}
+{"text": "Sensex closed at 81,765.32, up 1.2%.", "expected": []}
+{"text": "Please call me at 06680319147 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "06680319147"}]}
+{"text": "Aadhaar: 789238434932, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 21, "text": "789238434932"}]}
+{"text": "Aadhaar: 7178 8084 0563, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 23, "text": "7178 8084 0563"}]}
+{"text": "PAN number: ISOPG4969T, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "ISOPG4969T"}]}
+{"text": "Please call me at 9026831067 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "9026831067"}]}
+{"text": "My email is shaurya41@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 33, "text": "shaurya41@example.net"}]}
+{"text": "Send the invoice to kaulharrison@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 44, "text": "kaulharrison@example.com"}]}
+{"text": "PAN number: IODPH3124K, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "IODPH3124K"}]}
+{"text": "Aadhaar: 2509 9418 4753, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 23, "text": "2509 9418 4753"}]}
+{"text": "My UPI ID is 9729619373@oksbi, please pay there.", "expected": [{"type": "UPI", "start": 13, "end": 29, "text": "9729619373@oksbi"}]}
+{"text": "Call the toll-free helpline 1800 123 4567.", "expected": []}
+{"text": "My number is +919229836394, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 26, "text": "+919229836394"}]}
+{"text": "Please refund to card 5122 4576 6566 6024 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5122 4576 6566 6024"}]}
+{"text": "For delivery updates contact 08363842005 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "08363842005"}]}
+{"text": "My PAN is KGRPL4547K for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "KGRPL4547K"}]}
+{"text": "My PAN is UEIPS0369M for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "UEIPS0369M"}]}
+{"text": "PAN card applications open on Monday.", "expected": []}
+{"text": "My Aadhaar number is 9992 9643 9811 for verification.", "expected": [{"type": "AADHAAR", "start": 21, "end": 35, "text": "9992 9643 9811"}]}
+{"text": "Card number: 5082 5533 3315 1593, expiry next year.", "expected": [{"type": "CARD", "start": 13, "end": 32, "text": "5082 5533 3315 1593"}]}
+{"text": "My number is +916871223685, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 26, "text": "+916871223685"}]}
+{"text": "You can reach the team at zmall@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 43, "text": "zmall@example.org"}]}
+{"text": "Send the money to 8135519167@okaxis on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 35, "text": "8135519167@okaxis"}]}
+{"text": "Aadhaar: 269366647619, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 21, "text": "269366647619"}]}
+{"text": "You can reach the team at contractoramara@example.net for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 53, "text": "contractoramara@example.net"}]}
+{"text": "Send the invoice to liamchaudry@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 43, "text": "liamchaudry@example.net"}]}
+{"text": "My UPI ID is rgoswami@ybl, please pay there.", "expected": [{"type": "UPI", "start": 13, "end": 25, "text": "rgoswami@ybl"}]}
+{"text": "Aadhaar: 356980137529, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 21, "text": "356980137529"}]}
+{"text": "My PAN is JGHPT7209C for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "JGHPT7209C"}]}
+{"text": "India won by 7 wickets, chasing 245 in 46.3 overs.Pincode 560034, Koramangala, Bengaluru.", "expected": []}
+{"text": "Send the money to 6065674646@ybl on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 32, "text": "6065674646@ybl"}]}
+{"text": "Send the invoice to isaac46@example.org by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 39, "text": "isaac46@example.org"}]}
+{"text": "Charge my card 5068 5306 3646 3089 for the order.", "expected": [{"type": "CARD", "start": 15, "end": 34, "text": "5068 5306 3646 3089"}]}
+{"text": "My number is 08193008687, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 24, "text": "08193008687"}]}
+{"text": "Card number: 4729 1492 4300 5292, expiry next year.", "expected": [{"type": "CARD", "start": 13, "end": 32, "text": "4729 1492 4300 5292"}]}
+{"text": "My UPI ID is damyanti30@paytm, please pay there.", "expected": [{"type": "UPI", "start": 13, "end": 29, "text": "damyanti30@paytm"}]}
+{"text": "Please call me at 9781151148 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "9781151148"}]}
+{"text": "Please update PAN RXWPD7286O in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "RXWPD7286O"}]}
+{"text": "My email is kakardivya@example.org, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 34, "text": "kakardivya@example.org"}]}
+{"text": "My PAN is OXDPE8695Y for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "OXDPE8695Y"}]}
+{"text": "Please call me at +919650551302 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 31, "text": "+919650551302"}]}
+{"text": "Send the money to 9833710909@apl on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 32, "text": "9833710909@apl"}]}
+{"text": "My UPI ID is 7862004426@ibl, please pay there.", "expected": [{"type": "UPI", "start": 13, "end": 27, "text": "7862004426@ibl"}]}
+{"text": "Please refund to card 4807420109595279 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 38, "text": "4807420109595279"}]}
+{"text": "Pay 9281353745@ybl for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 18, "text": "9281353745@ybl"}]}
+{"text": "My Aadhaar number is 6999 2884 0729 for verification.", "expected": [{"type": "AADHAAR", "start": 21, "end": 35, "text": "6999 2884 0729"}]}
+{"text": "Please update PAN VNMPN8532C in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "VNMPN8532C"}]}
+{"text": "My PAN is SMTPW4740J for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "SMTPW4740J"}]}
+{"text": "For delivery updates contact 07516851319 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "07516851319"}]}
+{"text": "Aadhaar: 669540043201, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 21, "text": "669540043201"}]}
+{"text": "Aadhaar: 8368 3629 8546, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 23, "text": "8368 3629 8546"}]}
+{"text": "My email is hsidhu@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 30, "text": "hsidhu@example.com"}]}
+{"text": "You can reach the team at ektabhalla@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 48, "text": "ektabhalla@example.org"}]}
+{"text": "Send the invoice to omadan@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 38, "text": "omadan@example.net"}]}
+{"text": "My email is priya96@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 31, "text": "priya96@example.com"}]}
+{"text": "Please refund to card 5648 9490 2315 1488 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5648 9490 2315 1488"}]}
+{"text": "My Aadhaar number is 5176 7254 4894 for verification.", "expected": [{"type": "AADHAAR", "start": 21, "end": 35, "text": "5176 7254 4894"}]}
+{"text": "Please update PAN UJLPL0604P in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "UJLPL0604P"}]}
+{"text": "My Aadhaar number is 9726 3036 5960 for verification.", "expected": [{"type": "AADHAAR", "start": 21, "end": 35, "text": "9726 3036 5960"}]}
+{"text": "My number is +91 6098998142, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 27, "text": "+91 6098998142"}]}
+{"text": "Please update Aadhaar 6571 5429 4896 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 36, "text": "6571 5429 4896"}]}
+{"text": "Please refund to card 5423598812685189 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 38, "text": "5423598812685189"}]}
+{"text": "Charge my card 4307310948746909 for the order.", "expected": [{"type": "CARD", "start": 15, "end": 31, "text": "4307310948746909"}]}
+{"text": "My email is pahaloak@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 32, "text": "pahaloak@example.com"}]}
+{"text": "Please call me at 63481 36760 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "63481 36760"}]}
+{"text": "Contact support through the help section of the app.", "expected": []}
+{"text": "Send the money to xiti28@oksbi on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 30, "text": "xiti28@oksbi"}]}
+{"text": "Please call me at 7757453914 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "7757453914"}]}
+{"text": "PAN number: PSNPR4184Y, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "PSNPR4184Y"}]}
+{"text": "Please call me at 7674039598 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "7674039598"}]}
+{"text": "PAN number: SHGPD7379W, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "SHGPD7379W"}]}
+{"text": "You can reach the team at sudiksha52@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 48, "text": "sudiksha52@example.com"}]}
+{"text": "You can reach the team at lakshitupadhyay@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 53, "text": "lakshitupadhyay@example.com"}]}
+{"text": "Send the money to 8692101798@ibl on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 32, "text": "8692101798@ibl"}]}
+{"text": "For delivery updates contact +916652614498 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 42, "text": "+916652614498"}]}
+{"text": "Please update PAN UXMPI4036M in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "UXMPI4036M"}]}
+{"text": "My number is 76635 89792, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 24, "text": "76635 89792"}]}
+{"text": "Send the money to 7229977644@ybl on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 32, "text": "7229977644@ybl"}]}
+{"text": "For delivery updates contact 60227 68040 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 40, "text": "60227 68040"}]}
+{"text": "Aadhaar: 6822 5941 5351, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 23, "text": "6822 5941 5351"}]}
+{"text": "PAN number: CYGPJ2102P, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "CYGPJ2102P"}]}
+{"text": "Please update Aadhaar 972594619620 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 34, "text": "972594619620"}]}
+{"text": "For delivery updates contact 7139656872 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 39, "text": "7139656872"}]}
+{"text": "IFSC code for the branch is SBIN0001234.", "expected": []}
+{"text": "My Aadhaar number is 691253396553 for verification.", "expected": [{"type": "AADHAAR", "start": 21, "end": 33, "text": "691253396553"}]}
+{"text": "Please refund to card 5631 7999 0650 3936 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5631 7999 0650 3936"}]}
+{"text": "Pay uaggarwal@apl for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 17, "text": "uaggarwal@apl"}]}
+{"text": "Model number SM-A546E is out of stock.", "expected": []}
+{"text": "Please refund to card 5080-0985-5741-0384 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5080-0985-5741-0384"}]}
+{"text": "My email is kamdarviraj@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 35, "text": "kamdarviraj@example.net"}]}
+{"text": "Send the money to chatterjeeraagini@okicici on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 43, "text": "chatterjeeraagini@okicici"}]}
+{"text": "Please call me at 60629 80262 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "60629 80262"}]}
+{"text": "Pay 8913534220@paytm for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 20, "text": "8913534220@paytm"}]}
+{"text": "Card number: 5035-0321-2307-1376, expiry next year.", "expected": [{"type": "CARD", "start": 13, "end": 32, "text": "5035-0321-2307-1376"}]}
+{"text": "Please call me at 98769 60826 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "98769 60826"}]}
+{"text": "Card number: 5733-2964-0047-3101, expiry next year.", "expected": [{"type": "CARD", "start": 13, "end": 32, "text": "5733-2964-0047-3101"}]}
+{"text": "My email is alkadewan@example.org, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 33, "text": "alkadewan@example.org"}]}
+{"text": "My number is +916828437201, WhatsApp works too.", "expected": [{"type": "PHONE", "start": 13, "end": 26, "text": "+916828437201"}]}
+{"text": "Aadhaar: 563666768695, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 21, "text": "563666768695"}]}
+{"text": "Card number: 4211-6761-7477-4954, expiry next year.", "expected": [{"type": "CARD", "start": 13, "end": 32, "text": "4211-6761-7477-4954"}]}
+{"text": "My PAN is LJXPO7479I for the KYC form.", "expected": [{"type": "PAN", "start": 10, "end": 20, "text": "LJXPO7479I"}]}
+{"text": "My email is bathvedant@example.com, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 34, "text": "bathvedant@example.com"}]}
+{"text": "You can reach the team at raigunbir@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 47, "text": "raigunbir@example.com"}]}
+{"text": "The parcel with tracking number 1Z999AA10123456784 is delayed.", "expected": []}
+{"text": "Please refund to card 4302 6157 1336 8696 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "4302 6157 1336 8696"}]}
+{"text": "You can reach the team at prandhawa@example.com for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 47, "text": "prandhawa@example.com"}]}
+{"text": "Please refund to card 4817-0044-6425-3167 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "4817-0044-6425-3167"}]}
+{"text": "Pay 7091031647@okaxis for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 21, "text": "7091031647@okaxis"}]}
+{"text": "Your OTP will expire in 5 minutes, do not share it.", "expected": []}
+{"text": "Please call me at 9073988827 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "9073988827"}]}
+{"text": "Charge my card 5123 0474 1950 5211 for the order.", "expected": [{"type": "CARD", "start": 15, "end": 34, "text": "5123 0474 1950 5211"}]}
+{"text": "Please call me at 72955 70558 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 29, "text": "72955 70558"}]}
+{"text": "Booking reference 9845XQ27 confirmed for 18-12-2026.My PNR is 1234567890, please check the status.", "expected": []}
+{"text": "Please refund to card 5457-8486-3410-1835 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5457-8486-3410-1835"}]}
+{"text": "Aadhaar: 9031 9342 7831, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 23, "text": "9031 9342 7831"}]}
+{"text": "Please refund to card 5861043205340802 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 38, "text": "5861043205340802"}]}
+{"text": "Please call me at 6800849550 after 6pm.", "expected": [{"type": "PHONE", "start": 18, "end": 28, "text": "6800849550"}]}
+{"text": "Pay 8362174352@apl for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 18, "text": "8362174352@apl"}]}
+{"text": "Please update PAN HOAPJ2763O in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "HOAPJ2763O"}]}
+{"text": "You can reach the team at battaimaran@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 49, "text": "battaimaran@example.org"}]}
+{"text": "Please refund to card 5276 9835 1396 3598 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5276 9835 1396 3598"}]}
+{"text": "Please refund to card 5029-9802-6903-9722 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5029-9802-6903-9722"}]}
+{"text": "Please refund to card 4703-7967-7229-7912 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "4703-7967-7229-7912"}]}
+{"text": "Aadhaar: 219318090180, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 21, "text": "219318090180"}]}
+{"text": "Please update Aadhaar 922774697664 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 34, "text": "922774697664"}]}
+{"text": "Send the money to 9053856039@paytm on GPay.", "expected": [{"type": "UPI", "start": 18, "end": 34, "text": "9053856039@paytm"}]}
+{"text": "Please update Aadhaar 703213723631 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 34, "text": "703213723631"}]}
+{"text": "My email is aishani07@example.net, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 33, "text": "aishani07@example.net"}]}
+{"text": "Please refund to card 5021-4104-3542-6791 by Monday.", "expected": [{"type": "CARD", "start": 22, "end": 41, "text": "5021-4104-3542-6791"}]}
+{"text": "You can reach the team at issaconi@example.org for support.", "expected": [{"type": "EMAIL", "start": 26, "end": 46, "text": "issaconi@example.org"}]}
+{"text": "Pay 7032616644@okhdfcbank for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 25, "text": "7032616644@okhdfcbank"}]}
+{"text": "Send the invoice to pahalbhatt@example.com by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 42, "text": "pahalbhatt@example.com"}]}
+{"text": "Pay farhanchada@ybl for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 19, "text": "farhanchada@ybl"}]}
+{"text": "Please update Aadhaar 2679 2261 1005 in the records.", "expected": [{"type": "AADHAAR", "start": 22, "end": 36, "text": "2679 2261 1005"}]}
+{"text": "Please update PAN EMDPT5956C in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "EMDPT5956C"}]}
+{"text": "My UPI ID is 6034250258@ybl, please pay there.", "expected": [{"type": "UPI", "start": 13, "end": 27, "text": "6034250258@ybl"}]}
+{"text": "Server IP 192.168.1.45 is down since 10:15.", "expected": []}
+{"text": "My UPI ID is 7908717820@okhdfcbank, please pay there.", "expected": [{"type": "UPI", "start": 13, "end": 34, "text": "7908717820@okhdfcbank"}]}
+{"text": "PAN number: ROFPW2369W, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "ROFPW2369W"}]}
+{"text": "Your order 784930217465 has shipped.", "expected": []}
+{"text": "Card number: 5085-4160-7243-3779, expiry next year.", "expected": [{"type": "CARD", "start": 13, "end": 32, "text": "5085-4160-7243-3779"}]}
+{"text": "Pay chaudharidarsh@oksbi for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 24, "text": "chaudharidarsh@oksbi"}]}
+{"text": "Aadhaar: 9925 3958 8278, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 23, "text": "9925 3958 8278"}]}
+{"text": "Send the invoice to radhakrishnanfarhan@example.net by Friday.", "expected": [{"type": "EMAIL", "start": 20, "end": 51, "text": "radhakrishnanfarhan@example.net"}]}
+{"text": "Please update PAN BYBPA9101E in your records.", "expected": [{"type": "PAN", "start": 18, "end": 28, "text": "BYBPA9101E"}]}
+{"text": "Aadhaar: 3869 2624 2394, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 23, "text": "3869 2624 2394"}]}
+{"text": "My email is bakshianvi@example.org, please reply there.", "expected": [{"type": "EMAIL", "start": 12, "end": 34, "text": "bakshianvi@example.org"}]}
+{"text": "Pay 7559439455@apl for the dinner bill.", "expected": [{"type": "UPI", "start": 4, "end": 18, "text": "7559439455@apl"}]}
+{"text": "For delivery updates contact 9244063480 anytime.", "expected": [{"type": "PHONE", "start": 29, "end": 39, "text": "9244063480"}]}
+{"text": "PAN number: BLNPZ5776L, please verify.", "expected": [{"type": "PAN", "start": 12, "end": 22, "text": "BLNPZ5776L"}]}
+{"text": "My UPI ID is 8465815283@ybl, please pay there.", "expected": [{"type": "UPI", "start": 13, "end": 27, "text": "8465815283@ybl"}]}
+{"text": "Aadhaar: 4928 1045 6186, please link it to my account.", "expected": [{"type": "AADHAAR", "start": 9, "end": 23, "text": "4928 1045 6186"}]}
+{"text": "My UPI ID is 8555454031@ybl, please pay there.", "expected": [{"type": "UPI", "start": 13, "end": 27, "text": "8555454031@ybl"}]}

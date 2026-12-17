@@ -54,6 +54,14 @@ def make_card():
     ]
     return random.choice(formats)
 
+UPI_HANDLES = ["okaxis", "okhdfcbank", "oksbi", "okicici", "ybl", "ibl", "paytm", "apl"]
+
+
+def make_upi():
+    number = random.choice("6789") + "".join(random.choices("0123456789", k=9))
+    name = random.choice([fake.user_name(), number])
+    return name + "@" + random.choice(UPI_HANDLES)
+
 
 SENTENCES = {
     "PHONE": [
@@ -81,6 +89,11 @@ SENTENCES = {
         ("Card number: ", ", expiry next year."),
         ("Please refund to card ", " by Monday."),
     ],
+        "UPI": [
+        ("Send the money to ", " on GPay."),
+        ("My UPI ID is ", ", please pay there."),
+        ("Pay ", " for the dinner bill."),
+    ],
 }
 
 
@@ -90,6 +103,7 @@ MAKERS = {
     "PAN": make_pan,
     "AADHAAR": make_aadhaar,
     "CARD": make_card,
+    "UPI": make_upi,
 }
 
 
@@ -142,8 +156,8 @@ def build_cases(seed=42):
     Faker.seed(seed)
 
     cases = []
-    for kind in ["PHONE", "EMAIL", "PAN"]:
-        for _ in range(60):
+    for kind in ["PHONE", "EMAIL", "PAN", "AADHAAR", "CARD", "UPI"]:
+        for _ in range(30):
             cases.append(make_case(kind))
     for sentence in TRICK_SENTENCES:
         cases.append({"text": sentence, "expected": []})

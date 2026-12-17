@@ -52,3 +52,12 @@ The longer match usually explains more of the text: a full card beats a piece of
 a full email beats a number inside it.
 Tie-break: if two overlapping findings are the same length, keep the one that starts first.
 Would change if: the scorecard shows cases where the shorter finding was the right one.
+
+
+## D-005: Detect UPI IDs by shape, not a list of known bank handles
+Date: 2026-12-17
+Options considered: a list of known handles (okaxis, ybl, paytm...), or the general shape
+(handle @ letters, not followed by a dot and more letters)
+Chose: the shape
+Why: new banks and apps keep adding handles; a list would silently miss them.
+Would change if: the scorecard shows false alarms from other "word@word" text.

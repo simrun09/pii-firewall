@@ -40,12 +40,25 @@ CARD_PATTERN = re.compile(
     re.VERBOSE,
 )
 
+UPI_PATTERN = re.compile(
+    r"""
+    (?<![A-Za-z0-9._-])   # don't start in the middle of a word
+    [A-Za-z0-9._-]{2,}    # the handle: a name, a number, or both (rahul.s, 9876543210)
+    @
+    [A-Za-z]{2,}          # the bank or app part: okaxis, ybl, paytm (letters only)
+    (?![A-Za-z0-9])       # the bank part ends here...
+    (?!\.[A-Za-z])        # ...and is not followed by .com/.in (that would be an email)
+    """,
+    re.VERBOSE,
+)
+
 PATTERNS = {
     "PHONE": PHONE_PATTERN,
     "EMAIL": EMAIL_PATTERN,
     "PAN": PAN_PATTERN,
     "AADHAAR": AADHAAR_PATTERN,
     "CARD": CARD_PATTERN,
+    "UPI": UPI_PATTERN,
 }
 
 def is_valid_aadhaar(text):

@@ -2,7 +2,7 @@ import pytest
 
 from pii_firewall.detector import detect, overlaps
 from pii_firewall.checksums import verhoeff_check_digit 
-from pii_firewall.data_factory import make_aadhaar, make_card
+from pii_firewall.data_factory import make_aadhaar, make_card, make_upi
 
 
 def test_finds_plain_number():
@@ -132,3 +132,33 @@ def test_email_containing_phone_is_one_email():
 def test_separate_findings_are_all_kept():
     findings = detect("Call 9876543210, PAN ABCPK1234D")
     assert len(findings) == 2
+
+
+def test_finds_upi_with_name():
+    assert detect("Pay to rahul.s@okaxis today") == [
+        {"type": "UPI", "start": 7, "end": 21, "text": "rahul.s@okaxis"}
+    ]
+
+
+def test_upi_at_end_of_sentence():
+    assert detect("My UPI is priya@paytm.")[0]["text"] == "priya@paytm"
+
+
+def test_upi_with_phone_number_is_one_upi():
+    findings = detect("Send to 9876543210@ybl")
+    assert len(findings) == 1
+    assert findings[0]["type"] == "UPI"
+
+
+def test_email_is_not_upi():
+    findings = detect("Mail test.user@gmail.com")
+    assert len(findings) == 1
+    assert findings[0]["type"] == "EMAIL"
+
+
+def test_generated_upi_ids_are_found_alone():
+    for _ in range(100):
+        upi = make_upi()
+        findings = detect(f"UPI {upi} please")
+        assert len(findings) == 1, findings
+        assert findings[0]["type"] == "UPI"
