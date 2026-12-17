@@ -79,9 +79,18 @@ TRICK_SENTENCES = [
     "PAN card applications open on Monday.",
     "Invoice INV-2024-00981 is attached.",
     "Please send the report to the main office.",
-        "Train 12627 Karnataka Express, PNR status confirmed.",
+    "Train 12627 Karnataka Express, PNR status confirmed.",
     "IFSC code for the branch is SBIN0001234.",
     "India won by 7 wickets, chasing 245 in 46.3 overs."
+    "Pincode 560034, Koramangala, Bengaluru.",
+    "Server IP 192.168.1.45 is down since 10:15.",
+    "Model number SM-A546E is out of stock.",
+    "Your OTP will expire in 5 minutes, do not share it.",
+    "Contact support through the help section of the app.",
+    "Sensex closed at 81,765.32, up 1.2%.",
+    "Booking reference 9845XQ27 confirmed for 18-12-2026."
+    "My PNR is 1234567890, please check the status.",
+    "The parcel with tracking number 1Z999AA10123456784 is delayed."
 ]
 
 

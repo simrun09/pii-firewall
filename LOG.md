@@ -227,3 +227,69 @@ Nothing for now.
 ### Next
 - Session 7 (last of Module 1): generate the full test file: 200 cases mixing all types
   and trick messages, saved as a .jsonl file.
+
+
+
+## Session 7 - 2026-12-17
+
+Goal: generate the full test dataset (last session of Module 1).
+
+### Steps
+1. Added trick sentences (train/PNR, IFSC, cricket score, pincode, IP address, model
+   number, OTP, Sensex, booking reference...). 20 in total.
+2. Wrote `build_cases(seed=42)`: 60 PHONE + 60 EMAIL + 60 PAN + each trick sentence once,
+   shuffled. Seeded both `random` and `Faker` so the output is always identical.
+3. Wrote `save_cases()`: writes one JSON test case per line to `data/test_cases.jsonl`.
+4. `python -m pii_firewall.data_factory` → saved the dataset.
+5. Regenerated it and ran `git status` → "nothing to commit": proof the seed works.
+6. Added tests: same seed gives same cases, dataset has 200 cases, no duplicate tricks.
+7. The 200-cases test FAILED at first (190, then 193): I hadn't added all the trick
+   sentences yet. The test caught it immediately.
+8. pytest: 9 passed, 3 xfailed. Committed and pushed.
+
+### Learned
+- A seed makes "random" repeatable: same seed → same output, like shuffling cards with
+  a fixed recipe. Scores can only be compared if the test set is identical every time.
+- Changing the ingredients (adding sentences) changes the output even with the same seed.
+  That change is intended, so it gets committed.
+- Each trick sentence is used once: repeating one would count the same false alarm
+  several times and unfairly lower the score.
+- JSON Lines (.jsonl) = one JSON record per line.
+- Reading a test failure: "assert 190 == 200" means expected 200, got 190.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Module 2, Session 8: start the real pattern detector. First job: make find_phone
+  return proper findings (type, start, end, text), following contract 1.
+
+
+
+## Session 8 - 2026-12-17
+
+Goal: make the detector follow contract 1 (Module 2 begins).
+
+### Steps
+1. Rewrote the detector as `find_phones(text)`:
+   - `re.compile` stores the pattern once, in PHONE_PATTERN
+   - `finditer` loops over EVERY match (re.search only found the first)
+   - each match becomes a finding: type, start (`match.start()`), end (`match.end()`), text
+   - returns a list: one item per phone, `[]` if none
+2. Tried it: "Call 9876543210 or 8765432109" → two findings, at positions 5-15 and 19-29.
+3. Rewrote the tests to check whole findings (positions included), added a test for two
+   numbers in one message, and rewrote the 3 known bugs with the exact correct answers.
+4. pytest: 10 passed, 3 xfailed. Committed and pushed.
+
+### Learned
+- `re.search` stops at the first match; `re.finditer` gives all of them with positions.
+- Returning a list every time (even empty) is simpler than sometimes a value, sometimes None.
+- Tests should check the exact positions, not just the text, because the coat-check
+  will replace characters by position later.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 9: fix the three known bugs by improving the phone pattern, one at a time,
+  and watch each xfail flip.

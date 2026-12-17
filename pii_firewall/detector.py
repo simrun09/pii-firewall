@@ -1,7 +1,15 @@
 import re
 
-def find_phone(text):
-    match=re.search(r"[6-9]\d{9}", text)
-    if match:
-        return match.group()
-    return None
+PHONE_PATTERN = re.compile(r"[6-9]\d{9}")
+
+
+def find_phones(text):
+    findings = []
+    for match in PHONE_PATTERN.finditer(text):
+        findings.append({
+            "type": "PHONE",
+            "start": match.start(),
+            "end": match.end(),
+            "text": match.group(),
+        })
+    return findings
