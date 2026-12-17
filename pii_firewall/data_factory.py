@@ -79,6 +79,9 @@ TRICK_SENTENCES = [
     "PAN card applications open on Monday.",
     "Invoice INV-2024-00981 is attached.",
     "Please send the report to the main office.",
+        "Train 12627 Karnataka Express, PNR status confirmed.",
+    "IFSC code for the branch is SBIN0001234.",
+    "India won by 7 wickets, chasing 245 in 46.3 overs."
 ]
 
 
