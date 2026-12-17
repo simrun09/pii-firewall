@@ -478,4 +478,32 @@ handles overlaps, and every case is covered by tests.
 - Module 3, the scorecard: run detect() on all 200 test cases and get real numbers
   (recall and precision per type). That's Milestone 1.
 
-  
+
+## Session 14 - 2026-12-17
+
+Goal: measure the detector on all 200 test cases (Module 3 begins).
+
+### Steps
+1. Wrote `pii_firewall/scorecard.py`:
+   - load_cases(): reads the .jsonl file back (json.loads, the reverse of json.dumps)
+   - as_key(): a finding squeezed to (type, start, end), all three must match exactly
+   - score(): uses sets to compare planted vs found for every message:
+     caught = planted & found, missed = planted - found, false alarms = found - planted
+2. Ran it: recall 100.0% (180/180), precision 100.0% (180/180), 0 missed, 0 false alarms.
+
+### Learned
+- Three buckets: caught (good), missed (leaks data), false alarm (hides harmless text).
+- recall = caught / planted ("did I catch everything?")
+  precision = caught / found ("was everything I found real?")
+- Sets: `a & b` = in both, `a - b` = in a but not in b.
+- `:.1%` formats 0.95 as 95.0%.
+- A PERFECT SCORE ON MY OWN TEST DATA IS SUSPICIOUS. The factory and the detector share
+  the same assumptions (same formats), so 100% only proves the detector handles what I
+  already thought of, not what real people actually type.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 15: write a hand-made "real world" test set WITHOUT looking at the patterns
+  (hyphens, brackets, lowercase PAN, etc.), score both sets per type → Milestone 1.
