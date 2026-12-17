@@ -325,3 +325,40 @@ Nothing for now.
 
 ### Next
 - Session 10: detectors for email and PAN (each with its own pattern and tests).
+
+
+## Session 10 - 2026-12-17
+
+Goal: detect emails and PANs, with one function for all types.
+
+### Steps
+1. Wrote PAN_PATTERN: 3 letters + holder type [ABCFGHJLPT] + letter + 4 digits + letter,
+   with \b (word boundary) on both sides so it isn't found inside longer codes.
+   Real holder types (C company, F firm...) included, not just P from my fake data.
+2. Wrote EMAIL_PATTERN: name part + @ + domain + . + ending of 2+ letters.
+   Deliberately simple: covers what people actually type.
+3. Replaced find_phones() with detect(text): one PATTERNS table (type → pattern), one loop
+   over it, then findings sorted by start so they're in the same order as the text.
+4. Renamed find_phones → detect in the tests (VS Code: Ctrl+H, find and replace).
+5. Added 7 tests: emails, email at the end of a sentence, person and company PANs,
+   PAN inside a longer code, the word "PAN" alone, findings in text order.
+6. pytest: 20 passed. Committed and pushed.
+
+### Learned
+- Same trick as the factory: one lookup table + one loop beats a function per type.
+- \b = word boundary (edge of a word). Works for PAN because it's all letters/digits.
+- Backtracking: a greedy pattern grabs too much, then steps back until the rest fits.
+  That's why "help.desk@example.in." doesn't include the full stop.
+- Sorting with a key: `findings.sort(key=by_start)` sorts by each finding's start.
+
+### Noticed
+An email containing a phone number ("rahul9876543210@gmail.com") gives two overlapping
+findings. Parked for Module 4.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 11: Aadhaar numbers, and the Verhoeff checksum that separates real-looking
+  Aadhaar numbers from random 12-digit numbers.
+  

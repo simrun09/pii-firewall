@@ -13,13 +13,30 @@ PHONE_PATTERN = re.compile(
 )
 
 
-def find_phones(text):
+EMAIL_PATTERN = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+PAN_PATTERN = re.compile(r"\b[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]\b")
+
+PATTERNS = {
+    "PHONE": PHONE_PATTERN,
+    "EMAIL": EMAIL_PATTERN,
+    "PAN": PAN_PATTERN,
+}
+
+
+def by_start(finding):
+    return finding["start"]
+
+
+def detect(text):
     findings = []
-    for match in PHONE_PATTERN.finditer(text):
-        findings.append({
-            "type": "PHONE",
-            "start": match.start(),
-            "end": match.end(),
-            "text": match.group(),
-        })
+    for kind, pattern in PATTERNS.items():
+        for match in pattern.finditer(text):
+            findings.append({
+                "type": kind,
+                "start": match.start(),
+                "end": match.end(),
+                "text": match.group(),
+            })
+    findings.sort(key=by_start)
     return findings

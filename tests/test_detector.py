@@ -1,36 +1,71 @@
 import pytest
 
-from pii_firewall.detector import find_phones
+from pii_firewall.detector import detect
 
 
 def test_finds_plain_number():
-    assert find_phones("Call me at 9876543210 tomorrow") == [
+    assert detect("Call me at 9876543210 tomorrow") == [
         {"type": "PHONE", "start": 11, "end": 21, "text": "9876543210"}
     ]
 
 
 def test_returns_empty_list_when_no_number():
-    assert find_phones("No number here") == []
+    assert detect("No number here") == []
 
 
 def test_finds_two_numbers():
-    findings = find_phones("Call 9876543210 or 8765432109")
+    findings = detect("Call 9876543210 or 8765432109")
     assert len(findings) == 2
     assert findings[0]["text"] == "9876543210"
     assert findings[1]["text"] == "8765432109"
 
 
 def test_finds_number_with_spaces():
-    assert find_phones("Call me at 98765 43210") == [
+    assert detect("Call me at 98765 43210") == [
         {"type": "PHONE", "start": 11, "end": 22, "text": "98765 43210"}
     ]
 
 
 def test_finds_number_with_country_code():
-    assert find_phones("Call +919922043755 now") == [
+    assert detect("Call +919922043755 now") == [
         {"type": "PHONE", "start": 5, "end": 18, "text": "+919922043755"}
     ]
 
 
 def test_ignores_long_order_ids():
-    assert find_phones("Your order 784930217465 has shipped.") == []
+    assert detect("Your order 784930217465 has shipped.") == []
+
+
+def test_finds_email():
+    assert detect("Mail me at test.user@gmail.com today") == [
+        {"type": "EMAIL", "start": 11, "end": 30, "text": "test.user@gmail.com"}
+    ]
+
+
+def test_email_at_end_of_sentence_leaves_the_full_stop():
+    findings = detect("Write to help.desk@example.in.")
+    assert findings[0]["text"] == "help.desk@example.in"
+
+
+def test_finds_pan():
+    assert detect("My PAN is ABCPK1234D for KYC") == [
+        {"type": "PAN", "start": 10, "end": 20, "text": "ABCPK1234D"}
+    ]
+
+
+def test_finds_company_pan():
+    assert detect("Company PAN AAACR5055K")[0]["text"] == "AAACR5055K"
+
+
+def test_ignores_pan_inside_longer_code():
+    assert detect("Code XABCPK1234DX is invalid") == []
+
+
+def test_ignores_the_word_pan():
+    assert detect("PAN card applications open on Monday.") == []
+
+
+def test_findings_are_in_text_order():
+    findings = detect("PAN ABCPK1234D, call 9876543210")
+    assert findings[0]["type"] == "PAN"
+    assert findings[1]["type"] == "PHONE"
