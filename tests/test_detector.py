@@ -106,7 +106,6 @@ def test_ignores_16_digits_with_wrong_check_digit():
     assert detect("Ref 4111111111111112 noted") == []
 
 
-@pytest.mark.xfail(reason="Part of a spaced card can look like a valid Aadhaar - fix overlaps in Session 13")
 def test_generated_cards_are_found_alone():
     for _ in range(200):
         card = make_card()
