@@ -1,6 +1,6 @@
 import pytest
 
-from pii_firewall.detector import detect
+from pii_firewall.detector import detect, overlaps
 from pii_firewall.checksums import verhoeff_check_digit 
 from pii_firewall.data_factory import make_aadhaar, make_card
 
@@ -113,3 +113,23 @@ def test_generated_cards_are_found_alone():
         findings = detect(f"Card {card} used")
         assert len(findings) == 1, findings
         assert findings[0]["type"] == "CARD"
+
+
+
+def test_overlapping_ranges():
+    assert overlaps({"start": 0, "end": 10}, {"start": 5, "end": 15}) is True
+
+
+def test_touching_ranges_do_not_overlap():
+    assert overlaps({"start": 0, "end": 5}, {"start": 5, "end": 10}) is False
+
+
+def test_email_containing_phone_is_one_email():
+    findings = detect("Mail rahul9876543210@gmail.com now")
+    assert len(findings) == 1
+    assert findings[0]["type"] == "EMAIL"
+
+
+def test_separate_findings_are_all_kept():
+    findings = detect("Call 9876543210, PAN ABCPK1234D")
+    assert len(findings) == 2

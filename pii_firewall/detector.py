@@ -62,6 +62,29 @@ VALIDATORS = {
 def by_start(finding):
     return finding["start"]
 
+def length(finding):
+    return finding["end"] - finding["start"]
+
+
+def longest_first(finding):
+    return (-length(finding), finding["start"])
+
+
+def overlaps(a, b):
+    return a["start"] < b["end"] and b["start"] < a["end"]
+
+
+def remove_overlaps(findings):
+    kept = []
+    for finding in sorted(findings, key=longest_first):
+        clashes = False
+        for other in kept:
+            if overlaps(finding, other):
+                clashes = True
+        if not clashes:
+            kept.append(finding)
+    kept.sort(key=by_start)
+    return kept
 
 def detect(text):
     findings = []
@@ -76,5 +99,4 @@ def detect(text):
                 "end": match.end(),
                 "text": match.group(),
             })
-    findings.sort(key=by_start)
-    return findings
+    return remove_overlaps(findings)
