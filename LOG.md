@@ -398,3 +398,42 @@ Nothing for now.
 ### Next
 - Session 12 (last of Module 2): credit/debit card numbers with the Luhn check digit,
   UPI IDs, and rebuilding the dataset to include the new types.
+
+
+## Session 12 - 2026-12-17
+
+Goal: detect card numbers using the Luhn check digit.
+
+### Steps
+1. Learned Luhn: from the right, double every second digit, subtract 9 if over 9,
+   add everything up; valid if the total ends in 0. Did the textbook example by hand
+   (79927398713 → total 70 → valid).
+2. Wrote `is_valid_luhn()` and `luhn_check_digit()` (tries all 10 digits; simple and
+   obviously correct). Tested with the textbook example and the published test card
+   4111 1111 1111 1111. Never using real card numbers.
+3. Added CARD_PATTERN: 4 groups of 4 digits, optionally separated by spaces or hyphens.
+   Added is_valid_card() to VALIDATORS. `detect()` itself didn't change at all.
+4. Added make_card() to the factory (starts with 4 or 5, valid Luhn digit, 3 formats).
+5. A test with 200 generated cards FAILED: in spaced cards, 12 of the 16 digits sometimes
+   look like an Aadhaar AND pass the Verhoeff check by chance (~1 in 10). One card gave
+   two overlapping findings: CARD and a fake AADHAAR inside it.
+6. Marked it xfail. pytest: 35 passed, 1 xfailed. Committed and pushed.
+
+### Learned
+- Luhn is simpler than Verhoeff (no tables) but misses some swapped neighbours.
+- `" ".join(groups)` is the reverse of slicing: joins pieces with a separator.
+- `assert x, something` prints `something` when it fails, which is very useful for debugging.
+- Testing 200 random examples finds rare bugs that 1-2 hand-made examples never would.
+- Plans change: Module 2 grows to 6 sessions to handle overlaps properly.
+
+### Confused about
+Nothing for now.
+
+### Decision to make in Session 13 (D-004)
+How to handle overlapping findings: a stricter Aadhaar pattern (fixes this case only),
+or one general rule "if two findings overlap, keep the longer one" (fixes all overlaps,
+including the email-with-phone case from Session 10).
+
+### Next
+- Session 13 (last of Module 2): decide D-004 and fix overlaps, add UPI IDs, rebuild
+  the dataset with all types.
