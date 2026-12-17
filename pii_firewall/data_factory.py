@@ -1,8 +1,9 @@
 from faker import Faker
-from pii_firewall.checksums import verhoeff_check_digit
+from pii_firewall.checksums import verhoeff_check_digit, luhn_check_digit
 import random
 import string
 import json
+
 
 fake = Faker("en_IN")
 
@@ -40,6 +41,19 @@ def make_aadhaar():
     ]
     return random.choice(formats)
 
+def make_card():
+    first = random.choice("45")
+    middle = "".join(random.choices("0123456789", k=14))
+    digits = first + middle + luhn_check_digit(first + middle)
+
+    groups = [digits[0:4], digits[4:8], digits[8:12], digits[12:16]]
+    formats = [
+        digits,               # 4111111111111111
+        " ".join(groups),     # 4111 1111 1111 1111
+        "-".join(groups),     # 4111-1111-1111-1111
+    ]
+    return random.choice(formats)
+
 
 SENTENCES = {
     "PHONE": [
@@ -62,13 +76,20 @@ SENTENCES = {
         ("Aadhaar: ", ", please link it to my account."),
         ("Please update Aadhaar ", " in the records."),
     ],
+        "CARD": [
+        ("Charge my card ", " for the order."),
+        ("Card number: ", ", expiry next year."),
+        ("Please refund to card ", " by Monday."),
+    ],
 }
+
 
 MAKERS = {
     "PHONE": make_mobile,
     "EMAIL": fake.email,
     "PAN": make_pan,
     "AADHAAR": make_aadhaar,
+    "CARD": make_card,
 }
 
 

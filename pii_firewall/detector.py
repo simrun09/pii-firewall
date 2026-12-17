@@ -1,5 +1,6 @@
 import re
 from pii_firewall.checksums import is_valid_verhoeff
+from pii_firewall.checksums import is_valid_luhn, is_valid_verhoeff
 
 PHONE_PATTERN = re.compile(
     r"""
@@ -29,19 +30,33 @@ AADHAAR_PATTERN = re.compile(
     re.VERBOSE,
 )
 
+CARD_PATTERN = re.compile(
+    r"""
+    (?<!\d)              # no digit right before
+    \d{4}                # first group of 4 digits
+    (?:[\ -]?\d{4}){3}   # 3 more groups, each maybe after a space or a hyphen
+    (?!\d)               # no digit right after
+    """,
+    re.VERBOSE,
+)
+
 PATTERNS = {
     "PHONE": PHONE_PATTERN,
     "EMAIL": EMAIL_PATTERN,
     "PAN": PAN_PATTERN,
-    "AADHAAR": AADHAAR_PATTERN
+    "AADHAAR": AADHAAR_PATTERN,
+    "CARD": CARD_PATTERN,
 }
 
 def is_valid_aadhaar(text):
     return is_valid_verhoeff(text.replace(" ", ""))
 
+def is_valid_card(text):
+    return is_valid_luhn(text.replace(" ", "").replace("-", ""))
 
 VALIDATORS = {
     "AADHAAR": is_valid_aadhaar,
+    "CARD": is_valid_card,
 }
 
 def by_start(finding):

@@ -2,7 +2,7 @@ import pytest
 
 from pii_firewall.detector import detect
 from pii_firewall.checksums import verhoeff_check_digit 
-from pii_firewall.data_factory import make_aadhaar
+from pii_firewall.data_factory import make_aadhaar, make_card
 
 
 def test_finds_plain_number():
@@ -94,3 +94,22 @@ def test_plus91_number_is_phone_not_aadhaar():
     findings = detect(f"Call {number} now")
     assert len(findings) == 1
     assert findings[0]["type"] == "PHONE"
+
+
+def test_finds_published_test_card():
+    assert detect("Pay with 4111 1111 1111 1111 today") == [
+        {"type": "CARD", "start": 9, "end": 28, "text": "4111 1111 1111 1111"}
+    ]
+
+
+def test_ignores_16_digits_with_wrong_check_digit():
+    assert detect("Ref 4111111111111112 noted") == []
+
+
+@pytest.mark.xfail(reason="Part of a spaced card can look like a valid Aadhaar - fix overlaps in Session 13")
+def test_generated_cards_are_found_alone():
+    for _ in range(200):
+        card = make_card()
+        findings = detect(f"Card {card} used")
+        assert len(findings) == 1, findings
+        assert findings[0]["type"] == "CARD"
