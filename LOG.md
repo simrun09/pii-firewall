@@ -183,3 +183,47 @@ Nothing for now.
 ### Next
 - Session 6: make test cases for more types (email, PAN), and messages with NO personal
   data in them (to catch false alarms).
+
+
+
+
+## Session 6 - 2026-12-17
+
+Goal: more kinds of personal data in the factory, plus trick messages with none.
+
+### Steps
+1. Learned how a PAN is built: 3 series letters + holder type (P = person) + surname
+   letter + 4 digits + check letter. Wrote `make_pan()` to follow that shape.
+2. Replaced `make_phone_case()` with one `make_case(kind)` that works for PHONE, EMAIL
+   and PAN, using two lookup tables (dictionaries): SENTENCES and MAKERS.
+3. The old test broke immediately (it imported a function that no longer existed).
+   That's the test doing its job. Rewrote it with `@pytest.mark.parametrize` so one
+   test runs for all 3 types, 200 cases each.
+4. Added TRICK_SENTENCES: messages with no personal data that look risky
+   (long order IDs, amounts, flight numbers, "Apple", "PAN card"). `make_trick_case()`
+   returns them with `"expected": []`.
+5. Tried my detector on an order ID → it found `7893021746` inside it: a false alarm.
+   Added it as an xfail test.
+6. pytest: 6 passed, 3 xfailed. Committed and pushed.
+
+### Learned
+- A dictionary is a lookup table: give it a key, get a value. It can even hold functions
+  (MAKERS stores the functions; the `()` is what actually calls one).
+- One general function beats three copies: a fix happens in one place, and adding a new
+  type means adding data, not code.
+- Tests make changing code safe: renaming a function broke a test right away, so nothing
+  stayed silently broken.
+- False alarms matter as much as misses: a detector that hides every number makes the
+  AI useless. Trick messages measure this.
+
+### Confused about
+Nothing for now.
+
+### Known detector bugs so far (all have xfail tests)
+1. Misses numbers with spaces (98765 43210)
+2. +91 numbers return a wrong number (grabs the 9 from 91)
+3. Finds "phones" inside longer ID numbers
+
+### Next
+- Session 7 (last of Module 1): generate the full test file: 200 cases mixing all types
+  and trick messages, saved as a .jsonl file.

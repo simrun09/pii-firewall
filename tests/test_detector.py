@@ -17,3 +17,8 @@ def test_finds_number_with_spaces():
 @pytest.mark.xfail(reason="Grabs the 9 from +91 - fix in Module 2")
 def test_finds_number_with_country_code():
     assert find_phone("Call +919922043755 now") == "+919922043755"
+
+
+@pytest.mark.xfail(reason="Finds a phone inside a longer order ID - fix in Module 2")
+def test_ignores_long_order_ids():
+    assert find_phone("Your order 784930217465 has shipped.") is None

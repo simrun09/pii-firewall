@@ -21,3 +21,17 @@ decisions and mistakes. That honest trail is worth more than a polished final ve
 Trade-off: early, unfinished code is visible to anyone.
 Would change if: I ever need to add something that shouldn't be public (I'd keep that
 out of the repo instead of making the whole repo private).
+
+
+## D-003: Detect Indian mobile numbers only, for now
+Date: 2026-12-16
+Options considered: all Indian phone numbers (mobiles + landlines), mobiles only
+Chose: mobiles only
+Why: When I tried Faker's Indian phone numbers, they were a mix of mobiles, landlines and
+odd formats. Landlines have area codes of different lengths and are written in many ways,
+which makes the detector and the test data much harder. Mobiles are what people actually
+type into chats and forms. Get mobiles right and measured first.
+Formats covered: 9876543210, 98765 43210, +91 9876543210, +919876543210, 09876543210
+Side effect: I don't use fake.phone_number() for test data. I wrote my own make_mobile()
+that only makes mobiles in these 5 formats. Faker is still used for names and emails.
+Would change if: the scorecard or real usage shows landlines matter.
