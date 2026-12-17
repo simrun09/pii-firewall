@@ -38,3 +38,21 @@ def verhoeff_check_digit(digits):
     for position, digit in enumerate(reversed(digits)):
         square = MULTIPLY[square][PERMUTE[(position + 1) % 8][int(digit)]]
     return str(INVERSE[square])
+
+
+def is_valid_luhn(digits):
+    total = 0
+    for position, digit in enumerate(reversed(digits)):
+        n = int(digit)
+        if position % 2 == 1:
+            n = n * 2
+            if n > 9:
+                n = n - 9
+        total += n
+    return total % 10 == 0
+
+
+def luhn_check_digit(digits):
+    for candidate in "0123456789":
+        if is_valid_luhn(digits + candidate):
+            return candidate
