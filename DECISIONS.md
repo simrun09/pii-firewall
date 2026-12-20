@@ -61,3 +61,18 @@ Options considered: a list of known handles (okaxis, ybl, paytm...), or the gene
 Chose: the shape
 Why: new banks and apps keep adding handles; a list would silently miss them.
 Would change if: the scorecard shows false alarms from other "word@word" text.
+
+
+## D-006: Fix gaps on one test set, confirm on a frozen fresh set
+Date: 2026-12-20
+Problem: after seeing exactly which hand-written cases failed, fixing the detector and
+re-scoring on the same cases would be marking homework I'd already seen the answers to.
+Options considered:
+  A. Fix, then re-score on the same hand-written set
+  B. Freeze a fresh set (same kinds of formats, new messages and values) BEFORE fixing,
+     and use it as the honest exam
+Chose: B
+Why: it proves I fixed the kind of problem, not just those exact sentences.
+Result: hand-written 83.9% → 100% recall; fresh set 38.5% → 100%.
+Would change if: never, really. But the fresh set should be refreshed with messages
+from people outside the project.

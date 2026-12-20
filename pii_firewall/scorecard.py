@@ -2,6 +2,7 @@ import json
 
 from pii_firewall.detector import detect
 from pii_firewall.hand_cases import hand_cases
+from pii_firewall.fresh_cases import fresh_cases
 
 
 def load_cases(path):
@@ -81,3 +82,4 @@ def report(name, result):
 if __name__ == "__main__":
     report("Factory set", score(load_cases("data/test_cases.jsonl")))
     report("Hand-written set", score(hand_cases()))
+    report("Fresh set (not tuned against)", score(fresh_cases()))

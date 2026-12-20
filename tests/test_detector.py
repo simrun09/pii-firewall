@@ -162,3 +162,16 @@ def test_generated_upi_ids_are_found_alone():
         findings = detect(f"UPI {upi} please")
         assert len(findings) == 1, findings
         assert findings[0]["type"] == "UPI"
+
+def test_finds_phone_with_bracketed_country_code():
+    assert detect("Call (+91) 98123 45670 now")[0]["text"] == "(+91) 98123 45670"
+
+
+def test_finds_phone_with_91_and_space():
+    assert detect("Call 91 87654 32109 now")[0]["text"] == "91 87654 32109"
+
+
+def test_finds_aadhaar_with_hyphens():
+    digits = make_aadhaar().replace(" ", "")
+    hyphenated = digits[:4] + "-" + digits[4:8] + "-" + digits[8:]
+    assert detect(f"Aadhaar {hyphenated} ok")[0]["text"] == hyphenated

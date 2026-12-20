@@ -543,3 +543,37 @@ Nothing for now.
 
 ### Next
 - Session 16: per-type score table, D-006 on how to fix the gaps fairly → Milestone 1.
+
+
+## Session 16 - 2026-12-20 - MILESTONE 1
+
+Goal: per-type scores, fix the gaps fairly, reach Milestone 1.
+
+### Steps
+1. Added per-type counts to the scorecard (a dict of dicts; setdefault; a helper
+   function inside score()) and a neatly aligned table (f-string alignment :<10, :>8).
+2. Hand-written set per type: PHONE 57%/57%, AADHAAR 60%/100%, everything else 100%.
+   The 84% average was hiding two weak detectors.
+3. D-006: froze a fresh test set of 13 messages BEFORE fixing anything.
+4. Fixed the phone prefix: (+91), +91, "91 " (space required) or 0.
+   Fixed Aadhaar to accept hyphens, and the validator to remove them.
+5. Broke the phone pattern while editing (lost two lines): 9 tests red, phone recall 0%.
+   The clues ("prefix + only 5 digits" found) pointed straight to the missing lines.
+6. Added tests for the new formats. pytest: 53 passed.
+7. Results: factory 100%/100%, hand-written 100%/100% (was 83.9%/89.7%),
+   fresh 100%/100% (was 38.5%/50.0%).
+8. Wrote README.md with the results and the known limitations.
+
+### Learned
+- Averages hide things: per-type scores show where to spend effort.
+- Fix the kind of problem, not the specific test cases, then confirm on cases
+  you haven't tuned against.
+- Reading test failures like clues finds a bug faster than rereading all the code.
+- Saying a result's limitations openly makes it more believable.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Module 4, the coat-check: replace each finding with a placeholder (<PHONE_1>),
+  remember the real value, and put it back afterwards.
