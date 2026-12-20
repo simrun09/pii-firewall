@@ -22,6 +22,11 @@ def score(cases):
     found_total = 0
     missed = []
     false_alarms = []
+    per_type = {}
+
+    def bump(kind, field):
+        per_type.setdefault(kind, {"planted": 0, "found": 0, "caught": 0})
+        per_type[kind][field] += 1
 
     for case in cases:
         planted = set()
@@ -36,6 +41,13 @@ def score(cases):
         planted_total += len(planted)
         found_total += len(found)
 
+        for key in planted:
+            bump(key[0], "planted")
+        for key in found:
+            bump(key[0], "found")
+        for key in planted & found:
+            bump(key[0], "caught")
+
         for key in planted - found:
             missed.append((case["text"], key))
         for key in found - planted:
@@ -49,6 +61,7 @@ def score(cases):
         "found": found_total,
         "missed": missed,
         "false_alarms": false_alarms,
+        "per_type": per_type,
     }
 
 
@@ -57,14 +70,12 @@ def report(name, result):
     print(f"Recall:    {result['recall']:.1%}  ({result['caught']} of {result['planted']} planted)")
     print(f"Precision: {result['precision']:.1%}  ({result['caught']} of {result['found']} found)")
 
-    print(f"\nMissed ({len(result['missed'])}):")
-    for text, key in result["missed"]:
-        print(f"  {key}  in: {text}")
-
-    print(f"\nFalse alarms ({len(result['false_alarms'])}):")
-    for text, key in result["false_alarms"]:
-        print(f"  {key}  in: {text}")
-    print()
+    print(f"\n{'Type':<10}{'Recall':>8}{'Precision':>11}")
+    for kind in sorted(result["per_type"]):
+        counts = result["per_type"][kind]
+        recall = counts["caught"] / counts["planted"] if counts["planted"] else 1.0
+        precision = counts["caught"] / counts["found"] if counts["found"] else 1.0
+        print(f"{kind:<10}{recall:>8.0%}{precision:>11.0%}")
 
 
 if __name__ == "__main__":
