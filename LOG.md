@@ -613,3 +613,39 @@ Nothing for now.
 ### Next
 - Session 18: conversations. "Priya" in message 1 and message 3 must get the same
   placeholder: a vault that remembers across messages, using a session ID.
+
+
+## Session 18 - 2026-12-20
+
+Goal: remember placeholders across a whole conversation, and keep conversations separate.
+
+### Steps
+1. Rewrote the coat-check as a `Vault` class:
+   - `__init__` creates empty memory: self.sessions (session_id → ledgers)
+   - `_ledgers(session_id)` gets or creates that conversation's 3 ledgers (setdefault)
+   - `hide(text, findings, session_id)`: same two passes as before, but the ledgers
+     live in the vault, so numbering carries on across messages
+   - `restore(text, session_id)`: uses only that conversation's mapping
+   This now matches contract 3 exactly.
+2. Demo conversation: message 2's new number became <PHONE_2>, a repeated number stayed
+   <PHONE_1>, and the AI's reply was restored with real values from earlier messages.
+3. Tests: numbering continues across messages, AI reply restored, two users' <PHONE_1>
+   stay separate, an unknown session restores nothing, round trip for all 247 messages.
+4. pytest: 62 passed. Committed and pushed.
+
+### Learned
+- A function forgets everything when it finishes; a class builds an object that
+  remembers (its data lives in `self`).
+- `__init__` runs once when the object is built. `self` = the object itself; Python
+  passes it in automatically.
+- A leading underscore (_ledgers) means "internal helper".
+- Keeping the mapping INSIDE the vault is safer than passing real values around.
+- The most important safety property: the wrong session ID must never restore
+  someone else's data.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 19: the vault forgets everything when the program restarts. Store it in
+  SQLite (a small database file), and auto-delete old conversations.
