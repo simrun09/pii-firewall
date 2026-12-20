@@ -1,6 +1,7 @@
 import json
 
 from pii_firewall.detector import detect
+from pii_firewall.hand_cases import hand_cases
 
 
 def load_cases(path):
@@ -51,9 +52,8 @@ def score(cases):
     }
 
 
-if __name__ == "__main__":
-    result = score(load_cases("data/test_cases.jsonl"))
-
+def report(name, result):
+    print(f"=== {name} ===")
     print(f"Recall:    {result['recall']:.1%}  ({result['caught']} of {result['planted']} planted)")
     print(f"Precision: {result['precision']:.1%}  ({result['caught']} of {result['found']} found)")
 
@@ -64,3 +64,9 @@ if __name__ == "__main__":
     print(f"\nFalse alarms ({len(result['false_alarms'])}):")
     for text, key in result["false_alarms"]:
         print(f"  {key}  in: {text}")
+    print()
+
+
+if __name__ == "__main__":
+    report("Factory set", score(load_cases("data/test_cases.jsonl")))
+    report("Hand-written set", score(hand_cases()))
