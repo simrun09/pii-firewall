@@ -507,3 +507,39 @@ Nothing for now.
 ### Next
 - Session 15: write a hand-made "real world" test set WITHOUT looking at the patterns
   (hyphens, brackets, lowercase PAN, etc.), score both sets per type → Milestone 1.
+
+
+## Session 15 - 2026-12-20
+
+Goal: an honest exam, a hand-written real-world test set the detector wasn't designed for.
+
+### Steps
+1. Wrote `pii_firewall/hand_cases.py`: each case is a message + (type, exact text) pairs;
+   `to_case()` finds the positions with text.find() and raises an error on typos.
+2. The formats came from what I've actually seen: (+91) 98765 43210, 91 98765 43210,
+   PAN:ABCPK1234D, Aadhaar with hyphens, masked Aadhaar, two details in one message,
+   Hinglish. Valid check digits for Aadhaar/card numbers, all values fake. 34 cases.
+3. Added tests: every case loads, every value appears exactly once in its message.
+4. Scorecard now reports both sets:
+   - Factory set:      recall 100.0%, precision 100.0%
+   - Hand-written set: recall 83.9% (26/31), precision 89.7% (26/29)
+
+### What the hand-written set found
+- (+91) 98765 43210 and 91 98765 43210: only the last 10 digits found (partial match)
+- Aadhaar with hyphens (3396-9886-4580): not found at all, a REAL LEAK
+- Worked: PAN stuck to a label, masked Aadhaar (no false alarm), Hinglish
+
+### Learned
+- The factory and the detector share my assumptions; real-world cases don't.
+  Every miss came from a format I'd seen in real life but never put in the factory.
+- A partial match counts as 1 miss + 1 false alarm under strict scoring.
+- A partial (value hidden, "(+91)" left showing) is less serious than a leak
+  (value fully visible), but strict scoring treats them the same. Parked.
+- Don't tune the detector to the exact exam questions, or the exam stops being honest.
+  Fix the kind of problem, record before/after, test again with fresh cases later.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 16: per-type score table, D-006 on how to fix the gaps fairly → Milestone 1.
