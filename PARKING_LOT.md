@@ -8,3 +8,10 @@ Ideas that came up mid-module. Not now. Revisit after Module 10.
   PHONE inside it. The coat-check must handle overlaps (e.g. keep the longer one).
 
   - [DONE - D-004, Session 13] Overlapping findings ("rahul9876543210@gmail.com")
+
+
+  - [Module 4+] Same number, different formatting gets different placeholders:
+  "9876543210" and "98765 43210" become <PHONE_1> and <PHONE_2>, so the AI may think
+  they're two different numbers. Fix: compare values by their digits only.
+- [Module 8] A message that already contains the text "<PHONE_1>" (e.g. someone
+  pasting a log) would be wrongly "restored". Rare, but worth a safety check.

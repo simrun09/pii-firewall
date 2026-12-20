@@ -577,3 +577,39 @@ Nothing for now.
 ### Next
 - Module 4, the coat-check: replace each finding with a placeholder (<PHONE_1>),
   remember the real value, and put it back afterwards.
+
+
+  ## Session 17 - 2026-12-20
+
+Goal: hide each finding behind a placeholder and restore it exactly (Module 4 begins).
+
+### Steps
+1. Wrote `pii_firewall/coatcheck.py`:
+   - hide(text, findings): pass 1 front-to-back gives each value a placeholder in
+     reading order (<PHONE_1>, <PHONE_2>, <EMAIL_1>...); a repeated value reuses its
+     placeholder. Pass 2 back-to-front does the replacing, so earlier positions never shift.
+   - restore(text, mapping): swaps every placeholder back to its real value.
+2. Demo: "Call 9876543210 or mail help.desk@gmail.com. Again: 9876543210"
+   → "Call <PHONE_1> or mail <EMAIL_1>. Again: <PHONE_1>" → restored exactly.
+3. Tests: single phone, reading-order numbering, same value same placeholder, types
+   counted separately, and hide→restore gives the exact original for all 247 test messages.
+4. pytest: 58 passed. Committed and pushed.
+
+### Learned
+- Replacing by position must go from the END backwards; replacing from the start shifts
+  every later position and cuts the wrong characters.
+- Two lookup tables facing opposite ways: value → placeholder (for hiding),
+  placeholder → value (for restoring). Like a coat-check's two ledgers.
+- The < > brackets stop <PHONE_1> from matching inside <PHONE_10>.
+- `sorted(..., reverse=True)` sorts largest first. A function can return two values.
+
+### Noticed (parked)
+- Same number in different formats gets two different placeholders.
+- Text that already contains "<PHONE_1>" would be wrongly restored.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 18: conversations. "Priya" in message 1 and message 3 must get the same
+  placeholder: a vault that remembers across messages, using a session ID.
