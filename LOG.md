@@ -725,3 +725,39 @@ Nothing for now.
 
 ### Next
 - Module 5, the middleman server: the actual firewall that apps send their requests to.
+
+
+## Session 21 - 2026-12-22
+
+Goal: understand requests and servers; build a fake AI server (Module 5 begins).
+
+### Steps
+1. Installed fastapi (write servers), uvicorn (run them), httpx (send requests).
+2. Wrote `pii_firewall/fake_ai.py`:
+   - POST /v1/chat/completions: same address and response shape as OpenAI's chat API,
+     replies "I received: <last message>"
+   - every request is saved in RECEIVED; GET /received shows them
+3. Ran it with `uvicorn pii_firewall.fake_ai:app --port 8001` and sent a request with curl.
+   The fake AI saw the real phone number, because there's no firewall in front of it yet.
+4. Opened http://localhost:8001/docs, the interactive docs FastAPI builds automatically.
+5. Tests with FastAPI's TestClient (no running server needed): answers 200, echoes the
+   last message, records what it received.
+6. pytest: 80 passed. Committed and pushed.
+
+### Learned
+- Client sends a request (method + address + JSON body), server sends a response
+  (status code + JSON body). GET = give me something, POST = process this.
+  200 = OK, 404 = no such address, 500 = server broke.
+- A decorator like @app.post("/address") means "run this function when a request
+  arrives at this address".
+- A port is like a flat number: many servers can run on one computer (localhost).
+- A fake AI is free, predictable, and lets me see exactly what the AI received.
+- Copying OpenAI's exact request/response shape means real OpenAI tools will work
+  with my server later.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 22: the firewall server itself: receive a request, hide the personal data,
+  forward it to the fake AI, restore the reply.
