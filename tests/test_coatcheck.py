@@ -1,9 +1,10 @@
-from pii_firewall.coatcheck import Vault
+from pii_firewall.coatcheck import Vault, normalize
 from pii_firewall.detector import detect
 from pii_firewall.fresh_cases import fresh_cases
 from pii_firewall.hand_cases import hand_cases
 from pii_firewall.scorecard import load_cases
 import time
+import pytest
 
 
 def hide_text(text):
@@ -100,3 +101,39 @@ def test_active_conversations_are_kept():
     vault.forget_inactive(60 * 60)
 
     assert vault.restore("<PHONE_1>", "chat") == "9876543210"
+
+
+@pytest.mark.parametrize("kind, value, expected", [
+    ("PHONE", "9876543210", "9876543210"),
+    ("PHONE", "98765 43210", "9876543210"),
+    ("PHONE", "+91 98765 43210", "9876543210"),
+    ("PHONE", "(+91) 98765 43210", "9876543210"),
+    ("PHONE", "09876543210", "9876543210"),
+    ("AADHAAR", "2345-6789-0123", "234567890123"),
+    ("CARD", "4111 1111 1111 1111", "4111111111111111"),
+    ("EMAIL", "A.B@Gmail.com", "a.b@gmail.com"),
+    ("PAN", "abcpk1234d", "ABCPK1234D"),
+])
+def test_normalize(kind, value, expected):
+    assert normalize(kind, value) == expected
+
+
+def test_same_number_in_two_formats_gets_one_placeholder():
+    assert hide_text("Call 9876543210 or 98765 43210") == "Call <PHONE_1> or <PHONE_1>"
+
+
+def test_same_number_across_messages_in_different_formats():
+    vault = Vault()
+    first = "Call 98765 43210"
+    second = "Did you call +91 9876543210?"
+    vault.hide(first, detect(first), "chat")
+    assert vault.hide(second, detect(second), "chat") == "Did you call <PHONE_1>?"
+
+
+def test_restore_uses_the_first_spelling():
+    vault = Vault()
+    first = "Call 98765 43210"
+    second = "Did you call +91 9876543210?"
+    vault.hide(first, detect(first), "chat")
+    vault.hide(second, detect(second), "chat")
+    assert vault.restore("Called <PHONE_1>.", "chat") == "Called 98765 43210."

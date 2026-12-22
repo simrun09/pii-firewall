@@ -87,3 +87,19 @@ Why: survives restarts, fast lookups, nothing to install. Tests can use an in-me
 SQLite database, so they stay fast and leave no files behind.
 Would change if: we run several copies of the firewall at once (they'd need one shared
 vault, so Redis).
+
+## D-008: One placeholder per canonical value; restore uses the first spelling seen
+Date: 2026-12-22
+Problem: "9876543210" and "98765 43210" got different placeholders, so the AI thought
+they were two different numbers.
+Options considered:
+  A. Keep comparing letter by letter (letter-perfect restore, but a confused AI)
+  B. Compare a canonical form (digits only / lowercase / uppercase), restore to the
+     first spelling seen in the conversation
+Chose: B
+Why: restore is only applied to the AI's reply, never to the user's own message (they
+already have it). What matters is that each placeholder becomes a correct value, and
+that the AI understands one person is one person.
+Trade-off: a message containing two spellings of the same value won't round-trip
+letter-perfectly. Rare, and harmless.
+Would change if: users complain about the "first spelling" in replies.

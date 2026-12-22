@@ -4,6 +4,21 @@ import time
 from pii_firewall.detector import by_start, detect
 
 
+def normalize(kind, value):
+    if kind in ("PHONE", "AADHAAR", "CARD"):
+        digits = ""
+        for character in value:
+            if character.isdigit():
+                digits += character
+        if kind == "PHONE":
+            return digits[-10:]
+        return digits
+    if kind in ("EMAIL", "UPI"):
+        return value.lower()
+    if kind == "PAN":
+        return value.upper()
+    return value
+
 class Vault:
     def __init__(self, path=":memory:"):
         self.db = sqlite3.connect(path)
@@ -13,6 +28,7 @@ class Vault:
                 placeholder TEXT NOT NULL,
                 value       TEXT NOT NULL,
                 kind        TEXT NOT NULL,
+                key         TEXT NOT NULL,
                 created_at  REAL NOT NULL,
                 PRIMARY KEY (session_id, placeholder)
             )
@@ -20,9 +36,10 @@ class Vault:
         self.db.commit()
 
     def _placeholder_for(self, session_id, kind, value):
+        key = normalize(kind, value)
         row = self.db.execute(
-            "SELECT placeholder FROM mappings WHERE session_id = ? AND value = ?",
-            (session_id, value),
+            "SELECT placeholder FROM mappings WHERE session_id = ? AND kind = ? AND key = ?",
+            (session_id, kind, key),
         ).fetchone()
         if row:
             return row[0]
@@ -33,8 +50,11 @@ class Vault:
         ).fetchone()
         placeholder = f"<{kind}_{count + 1}>"
         self.db.execute(
-            "INSERT INTO mappings VALUES (?, ?, ?, ?, ?)",
-            (session_id, placeholder, value, kind, time.time()),
+            """
+            INSERT INTO mappings (session_id, placeholder, value, kind, key, created_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (session_id, placeholder, value, kind, key, time.time()),
         )
         self.db.commit()
         return placeholder
