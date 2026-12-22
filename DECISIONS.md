@@ -76,3 +76,14 @@ Why: it proves I fixed the kind of problem, not just those exact sentences.
 Result: hand-written 83.9% → 100% recall; fresh set 38.5% → 100%.
 Would change if: never, really. But the fresh set should be refreshed with messages
 from people outside the project.
+
+
+## D-007: Store the vault in SQLite
+Date: 2026-12-20
+Options considered: Python dictionary (forgets on restart), JSON file (slow to search,
+must rewrite the whole file), SQLite (one file, built into Python), Redis (needs a server)
+Chose: SQLite
+Why: survives restarts, fast lookups, nothing to install. Tests can use an in-memory
+SQLite database, so they stay fast and leave no files behind.
+Would change if: we run several copies of the firewall at once (they'd need one shared
+vault, so Redis).

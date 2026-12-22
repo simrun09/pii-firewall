@@ -3,6 +3,7 @@ from pii_firewall.detector import detect
 from pii_firewall.fresh_cases import fresh_cases
 from pii_firewall.hand_cases import hand_cases
 from pii_firewall.scorecard import load_cases
+import time
 
 
 def hide_text(text):
@@ -67,3 +68,35 @@ def test_restore_gives_back_the_exact_original_for_every_test_message():
         session_id = f"message-{number}"
         hidden = vault.hide(text, detect(text), session_id)
         assert vault.restore(hidden, session_id) == text, text
+
+
+def test_vault_survives_a_restart(tmp_path):
+    db_file = tmp_path / "vault.db"
+    message = "Remind 9876543210 about the EMI"
+
+    first_run = Vault(db_file)
+    first_run.hide(message, detect(message), "chat")
+
+    after_restart = Vault(db_file)
+    assert after_restart.restore("Called <PHONE_1>.", "chat") == "Called 9876543210."
+
+
+def test_inactive_conversations_are_forgotten():
+    vault = Vault()
+    message = "Call 9876543210"
+    vault.hide(message, detect(message), "chat")
+
+    two_hours_later = time.time() + 2 * 60 * 60
+    vault.forget_inactive(60 * 60, now=two_hours_later)
+
+    assert vault.restore("<PHONE_1>", "chat") == "<PHONE_1>"
+
+
+def test_active_conversations_are_kept():
+    vault = Vault()
+    message = "Call 9876543210"
+    vault.hide(message, detect(message), "chat")
+
+    vault.forget_inactive(60 * 60)
+
+    assert vault.restore("<PHONE_1>", "chat") == "9876543210"

@@ -1,31 +1,51 @@
+import sqlite3
+import time
+
 from pii_firewall.detector import by_start, detect
 
 
 class Vault:
-    def __init__(self):
-        self.sessions = {}  # session_id → that conversation's ledgers
+    def __init__(self, path=":memory:"):
+        self.db = sqlite3.connect(path)
+        self.db.execute("""
+            CREATE TABLE IF NOT EXISTS mappings (
+                session_id  TEXT NOT NULL,
+                placeholder TEXT NOT NULL,
+                value       TEXT NOT NULL,
+                kind        TEXT NOT NULL,
+                created_at  REAL NOT NULL,
+                PRIMARY KEY (session_id, placeholder)
+            )
+        """)
+        self.db.commit()
 
-    def _ledgers(self, session_id):
-        return self.sessions.setdefault(
-            session_id,
-            {"placeholders": {}, "mapping": {}, "counters": {}},
+    def _placeholder_for(self, session_id, kind, value):
+        row = self.db.execute(
+            "SELECT placeholder FROM mappings WHERE session_id = ? AND value = ?",
+            (session_id, value),
+        ).fetchone()
+        if row:
+            return row[0]
+
+        (count,) = self.db.execute(
+            "SELECT COUNT(*) FROM mappings WHERE session_id = ? AND kind = ?",
+            (session_id, kind),
+        ).fetchone()
+        placeholder = f"<{kind}_{count + 1}>"
+        self.db.execute(
+            "INSERT INTO mappings VALUES (?, ?, ?, ?, ?)",
+            (session_id, placeholder, value, kind, time.time()),
         )
+        self.db.commit()
+        return placeholder
 
     def hide(self, text, findings, session_id):
-        ledgers = self._ledgers(session_id)
-        placeholders = ledgers["placeholders"]  # real value  → placeholder
-        mapping = ledgers["mapping"]            # placeholder → real value
-        counters = ledgers["counters"]          # type → how many so far
-
-        # Pass 1, front to back: give each new value its placeholder, in reading order
+        # Pass 1, front to back: get or create each value's placeholder, in reading order
+        placeholders = {}
         for finding in findings:
-            value = finding["text"]
-            if value not in placeholders:
-                kind = finding["type"]
-                counters[kind] = counters.get(kind, 0) + 1
-                placeholder = f"<{kind}_{counters[kind]}>"
-                placeholders[value] = placeholder
-                mapping[placeholder] = value
+            placeholders[finding["text"]] = self._placeholder_for(
+                session_id, finding["type"], finding["text"]
+            )
 
         # Pass 2, back to front: replace, so earlier positions never shift
         hidden = text
@@ -35,9 +55,28 @@ class Vault:
         return hidden
 
     def restore(self, text, session_id):
-        for placeholder, value in self._ledgers(session_id)["mapping"].items():
+        rows = self.db.execute(
+            "SELECT placeholder, value FROM mappings WHERE session_id = ?",
+            (session_id,),
+        ).fetchall()
+        for placeholder, value in rows:
             text = text.replace(placeholder, value)
         return text
+
+    def forget_inactive(self, max_age_seconds, now=None):
+        if now is None:
+            now = time.time()
+        self.db.execute(
+            """
+            DELETE FROM mappings WHERE session_id IN (
+                SELECT session_id FROM mappings
+                GROUP BY session_id
+                HAVING MAX(created_at) < ?
+            )
+            """,
+            (now - max_age_seconds,),
+        )
+        self.db.commit()
 
 
 if __name__ == "__main__":
