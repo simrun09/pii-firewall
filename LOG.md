@@ -688,3 +688,40 @@ Nothing for now.
 ### Next
 - Session 20 (last of Module 4): the parked issue where the same number in two formats
   (9876543210 / 98765 43210) gets two different placeholders.
+
+
+## Session 20 - 2026-12-22
+
+Goal: the same value in different spellings gets one placeholder. Last of Module 4.
+
+### Steps
+1. Wrote normalize(kind, value), a canonical form used only for comparing:
+   PHONE → digits only, last 10 (drops +91 / 91 / 0 / brackets / spaces);
+   AADHAAR, CARD → digits only; EMAIL, UPI → lowercase; PAN → uppercase.
+2. D-008: one placeholder per canonical value; restore uses the FIRST spelling seen.
+   Key insight: restore is only ever applied to the AI's reply, never to the user's own
+   message, so letter-perfect round-tripping was a test convenience, not a real need.
+3. Vault: added a `key` column; lookups now use (session, kind, key). The INSERT names
+   its columns so adding a column can't silently shift values. hide() and restore()
+   didn't change at all.
+4. Tests: 9 normalize examples (parametrize with 3 names), two spellings in one message,
+   two spellings across messages, restore uses the first spelling.
+5. pytest: 77 passed. Committed and pushed.
+
+### Learned
+- Compare by meaning, not spelling: a canonical form is one standard way of writing a
+  value, used only as a lookup key.
+- Negative slicing: digits[-10:] = the last 10 characters.
+- Check what the REAL requirement is before treating a test as sacred.
+- Name the columns in INSERT so the command doesn't depend on column order.
+
+### Module 4 complete
+hide() replaces findings with placeholders (back to front), numbering carries on across
+a conversation, sessions stay separate, the vault survives restarts (SQLite), inactive
+conversations are forgotten, and one value = one placeholder whatever its spelling.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Module 5, the middleman server: the actual firewall that apps send their requests to.

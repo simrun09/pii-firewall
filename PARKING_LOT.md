@@ -15,3 +15,5 @@ Ideas that came up mid-module. Not now. Revisit after Module 10.
   they're two different numbers. Fix: compare values by their digits only.
 - [Module 8] A message that already contains the text "<PHONE_1>" (e.g. someone
   pasting a log) would be wrongly "restored". Rare, but worth a safety check.
+
+  - [DONE - D-008, Session 20] Same number in different formats got different placeholders.
