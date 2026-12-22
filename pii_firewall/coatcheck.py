@@ -1,4 +1,4 @@
-import sqlite3
+import sqlite3, threading
 import time
 
 from pii_firewall.detector import by_start, detect
@@ -21,7 +21,8 @@ def normalize(kind, value):
 
 class Vault:
     def __init__(self, path=":memory:"):
-        self.db = sqlite3.connect(path)
+        self.db = sqlite3.connect(path, check_same_thread=False)
+        self.lock = threading.Lock()
         self.db.execute("""
             CREATE TABLE IF NOT EXISTS mappings (
                 session_id  TEXT NOT NULL,
@@ -62,10 +63,11 @@ class Vault:
     def hide(self, text, findings, session_id):
         # Pass 1, front to back: get or create each value's placeholder, in reading order
         placeholders = {}
-        for finding in findings:
-            placeholders[finding["text"]] = self._placeholder_for(
-                session_id, finding["type"], finding["text"]
-            )
+        with self.lock:
+            for finding in findings:
+                placeholders[finding["text"]] = self._placeholder_for(
+                    session_id, finding["type"], finding["text"]
+                )
 
         # Pass 2, back to front: replace, so earlier positions never shift
         hidden = text
@@ -75,10 +77,11 @@ class Vault:
         return hidden
 
     def restore(self, text, session_id):
-        rows = self.db.execute(
-            "SELECT placeholder, value FROM mappings WHERE session_id = ?",
-            (session_id,),
-        ).fetchall()
+        with self.lock:
+            rows = self.db.execute(
+                "SELECT placeholder, value FROM mappings WHERE session_id = ?",
+                (session_id,),
+            ).fetchall()
         for placeholder, value in rows:
             text = text.replace(placeholder, value)
         return text
@@ -86,17 +89,18 @@ class Vault:
     def forget_inactive(self, max_age_seconds, now=None):
         if now is None:
             now = time.time()
-        self.db.execute(
-            """
-            DELETE FROM mappings WHERE session_id IN (
-                SELECT session_id FROM mappings
-                GROUP BY session_id
-                HAVING MAX(created_at) < ?
+        with self.lock:
+            self.db.execute(
+                """
+                DELETE FROM mappings WHERE session_id IN (
+                    SELECT session_id FROM mappings
+                    GROUP BY session_id
+                    HAVING MAX(created_at) < ?
+                )
+                """,
+                (now - max_age_seconds,),
             )
-            """,
-            (now - max_age_seconds,),
-        )
-        self.db.commit()
+            self.db.commit()
 
 
 if __name__ == "__main__":
