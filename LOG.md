@@ -649,3 +649,42 @@ Nothing for now.
 ### Next
 - Session 19: the vault forgets everything when the program restarts. Store it in
   SQLite (a small database file), and auto-delete old conversations.
+
+
+  ## Session 19 - 2026-12-20 / 22
+
+Goal: make the vault survive a restart, and forget old conversations.
+
+### Steps
+1. D-007: chose SQLite (one file, built into Python) over a JSON file (slow to search)
+   and Redis (needs a separate server).
+2. Rewrote the Vault's insides as one database table, `mappings`:
+   session_id, placeholder, value, kind, created_at, with PRIMARY KEY (session_id, placeholder).
+   - `_placeholder_for()`: reuse a value's placeholder in this conversation, or count
+     how many of that type exist and insert the next one
+   - `restore()`: reads only this conversation's rows
+   - `forget_inactive()`: deletes whole conversations whose newest row is too old
+   - Default path ":memory:" for tests; the real firewall will use a file.
+3. Added vault.db / *.db to .gitignore: the real vault will hold real personal data.
+4. All 62 old tests passed WITHOUT changing them. Same contract, new insides.
+5. New tests: the vault survives a restart (two Vault objects on one file, using pytest's
+   tmp_path), inactive conversations are forgotten (pretend 2 hours passed), active
+   ones are kept.
+6. pytest: 65 passed. Committed and pushed.
+
+### Learned
+- A database stores data as tables you can search quickly. SQL reads like English:
+  SELECT ... FROM ... WHERE ...
+- ALWAYS pass values with ? placeholders, never build SQL with f-strings.
+  Otherwise a message containing SQL could change the command (SQL injection).
+- `commit()` makes a change permanent. `fetchone()` = one row, `fetchall()` = all rows.
+- A `now=None` parameter lets tests pretend time has passed instead of waiting.
+- pytest's `tmp_path` gives each test a fresh temporary folder.
+- Keeping the same contract meant swapping the whole storage broke nothing.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 20 (last of Module 4): the parked issue where the same number in two formats
+  (9876543210 / 98765 43210) gets two different placeholders.
