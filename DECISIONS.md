@@ -103,3 +103,19 @@ that the AI understands one person is one person.
 Trade-off: a message containing two spellings of the same value won't round-trip
 letter-perfectly. Rare, and harmless.
 Would change if: users complain about the "first spelling" in replies.
+
+
+## D-009: A fresh random session for every request, forgotten right after
+Date: 2026-12-24
+Discovery: the chat API is stateless. Every request contains the whole conversation
+so far, so the firewall sees the full history each time.
+Options considered:
+  A. The app sends a conversation ID; the vault remembers mappings under it
+  B. A new random session per request; hide the full history; delete the session after
+Chose: B
+Why: two users can never share a session (no cross-user leaks); numbering stays
+consistent anyway because the same history is re-hidden in the same order; no real
+values are kept after the request; apps don't need to change anything.
+Trade-off: if an app drops very old messages from the history, numbering can shift.
+But then the AI no longer sees those messages either, so it doesn't matter.
+Would change if: an app sends only the latest message instead of the full history.

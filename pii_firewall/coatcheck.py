@@ -102,6 +102,11 @@ class Vault:
             )
             self.db.commit()
 
+    def forget_session(self, session_id):
+        with self.lock:
+            self.db.execute("DELETE FROM mappings WHERE session_id = ?", (session_id,))
+            self.db.commit()
+
 
 if __name__ == "__main__":
     vault = Vault()

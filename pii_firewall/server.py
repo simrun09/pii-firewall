@@ -1,5 +1,5 @@
 import os
-
+import uuid
 import httpx
 from fastapi import FastAPI
 
@@ -24,25 +24,30 @@ def forward_to_ai(safe_request):
 
 @app.post("/v1/chat/completions")
 def chat_completions(request: dict):
-    session_id = "default"  # Session 23: one session per conversation
+    session_id = str(uuid.uuid4())  # brand new and random, for this request only
 
-    # 1. Hide personal data in every message
-    safe_messages = []
-    for message in request["messages"]:
-        text = message["content"]
-        safe_message = dict(message)
-        safe_message["content"] = vault.hide(text, detect(text), session_id)
-        safe_messages.append(safe_message)
+    try:
+        # 1. Hide personal data in every message of the conversation
+        safe_messages = []
+        for message in request["messages"]:
+            safe_message = dict(message)
+            text = message.get("content")
+            if isinstance(text, str):
+                safe_message["content"] = vault.hide(text, detect(text), session_id)
+            safe_messages.append(safe_message)
 
-    safe_request = dict(request)
-    safe_request["messages"] = safe_messages
+        safe_request = dict(request)
+        safe_request["messages"] = safe_messages
 
-    # 2. Send the safe version to the AI
-    reply = forward_to_ai(safe_request)
+        # 2. Send the safe version to the AI
+        reply = forward_to_ai(safe_request)
 
-    # 3. Put the real values back into the AI's answer
-    for choice in reply["choices"]:
-        content = choice["message"]["content"]
-        choice["message"]["content"] = vault.restore(content, session_id)
+        # 3. Put the real values back into the AI's answer
+        for choice in reply["choices"]:
+            content = choice["message"].get("content")
+            if isinstance(content, str):
+                choice["message"]["content"] = vault.restore(content, session_id)
 
-    return reply
+        return reply
+    finally:
+        vault.forget_session(session_id)  # 4. keep nothing afterwards
