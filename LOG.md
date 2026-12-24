@@ -761,3 +761,46 @@ Nothing for now.
 ### Next
 - Session 22: the firewall server itself: receive a request, hide the personal data,
   forward it to the fake AI, restore the reply.
+
+## Session 22 - 2026-12-22
+
+Goal: the firewall server: hide, forward to the AI, restore the reply.
+
+### Steps
+1. Wrote `pii_firewall/server.py` (port 8000):
+   - POST /v1/chat/completions: for each message, detect() + vault.hide();
+     copies of the messages, so role/model/other settings pass through unchanged
+   - forward_to_ai(): the ONE place that talks to the AI (httpx.post, 60s timeout,
+     raise_for_status so errors aren't passed on silently)
+   - vault.restore() on every choice in the reply
+   - UPSTREAM_URL and VAULT_PATH come from environment variables (default: fake AI,
+     vault.db), so the real AI later is just a setting, not a code change
+   - session ID is "default" for now
+2. Ran fake AI (8001) + firewall (8000) + curl in three terminals.
+3. BUG: 500 Internal Server Error. The firewall's own terminal showed:
+   "SQLite objects created in a thread can only be used in that same thread."
+   A web server handles each request on a worker thread; the vault's connection was
+   opened by the startup thread. Fixed: check_same_thread=False + a threading.Lock
+   so only one request uses the database at a time.
+4. Then: the AI saw "Remind Priya at <PHONE_1>, PAN <PAN_1>"; I got the real values back.
+5. Tests: swapped forward_to_ai for the fake AI with pytest's monkeypatch, and the vault
+   for an in-memory one, using my own @pytest.fixture. AI only sees placeholders,
+   user gets real values, no-PII message unchanged, model name passed through.
+6. pytest: 84 passed. Committed and pushed.
+
+### Learned
+- A 500 error's details are in the SERVER's terminal, not the client's. In a traceback,
+  read from the bottom and look for lines in my own files.
+- Threads = several waiters serving at once. A shared resource (the database) needs a
+  lock so only one uses it at a time. `with self.lock:` releases it automatically.
+- Environment variables let you change a program's settings without editing code.
+- Keep the outside world (the network call) in one small function, so tests can swap it.
+- monkeypatch = a temporary swap inside one test, undone automatically.
+- Run the tests before trying by hand: they'd have shown the thread bug faster.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 23: give each conversation its own session ID, so two users never share
+  placeholders.
