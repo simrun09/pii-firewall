@@ -1,3 +1,5 @@
 .venv/
 vault.db
 *.db
+.env
+
