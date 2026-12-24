@@ -815,3 +815,38 @@ Nothing for now.
 - FOUND A GAP: "My Aadhaar is 2345-6789-0123" wasn't hidden because its check digit is
   wrong. Correct by design, but a real Aadhaar with one typo would leak 11 of 12 digits.
   Parked for Module 8: use context ("Aadhaar" just before a 12-digit number).
+
+
+  ## Session 23 - 2026-12-24
+
+Goal: make sure different conversations can never share placeholders.
+
+### Steps
+1. Learned the chat API is stateless: the app resends the WHOLE conversation in every
+   request, so the firewall sees the full history each time.
+2. D-009: a fresh random session (uuid4) for every request, deleted right after.
+   No cross-user leaks possible, nothing real kept after the request, apps change nothing.
+3. Added Vault.forget_session().
+4. Firewall: hides every message in the history, skips messages with no text
+   (isinstance(text, str)), restores the reply, and ALWAYS forgets the session in a
+   try/finally block, even if the AI request fails.
+5. Tests: numbering consistent across a two-turn conversation (including inside the AI's
+   earlier reply), vault empty after a request, two users get their own numbers back,
+   a message with content None passes through.
+6. pytest: 88 passed. Committed and pushed.
+
+### Learned
+- Stateless API: no memory on the AI side; the app carries the history.
+- Understanding how the system REALLY works let me simplify the design and make it safer.
+- uuid4() gives a random ID that practically never repeats.
+- try/finally: the finally block runs no matter what (success, return, or error),
+  which makes it perfect for cleanup.
+- .get() and isinstance() make code safe against unexpected input instead of crashing.
+- Why numbering stays consistent: (my sentence here)
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 24: point OpenAI's official Python library at my firewall and prove that an
+  existing app only needs to change one line.
