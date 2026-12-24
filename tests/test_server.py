@@ -1,5 +1,6 @@
 import pytest
 from fastapi.testclient import TestClient
+from openai import OpenAI
 
 import pii_firewall.server as server
 from pii_firewall.coatcheck import Vault
@@ -86,3 +87,13 @@ def test_messages_without_text_pass_through(firewall):
         ],
     })
     assert RECEIVED[-1]["messages"][0]["content"] is None
+
+
+def test_works_with_the_official_openai_library(firewall):
+    client = OpenAI(base_url="http://testserver/v1", api_key="test", http_client=firewall)
+    response = client.chat.completions.create(
+        model="demo",
+        messages=[{"role": "user", "content": "Call 98765 43210, PAN ABCPK1234D"}],
+    )
+    assert response.choices[0].message.content == "I received: Call 98765 43210, PAN ABCPK1234D"
+    assert RECEIVED[-1]["messages"][-1]["content"] == "Call <PHONE_1>, PAN <PAN_1>"
