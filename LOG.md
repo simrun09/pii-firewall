@@ -804,3 +804,14 @@ Nothing for now.
 ### Next
 - Session 23: give each conversation its own session ID, so two users never share
   placeholders.
+
+### Demo (2026-12-24)
+- Wrote `pii_firewall/demo.py`: type messages one at a time (while True + break on an
+  empty line); it prints what I sent, what the AI received, and what I got back.
+- Pasting 5 lines at once only fed the first to input(); the rest went to the shell as
+  "commands". input() reads one line.
+- Everything was hidden correctly, and "Call 98765 43210 again" reused <PHONE_1> from
+  an earlier message (same "default" session, the vault remembered).
+- FOUND A GAP: "My Aadhaar is 2345-6789-0123" wasn't hidden because its check digit is
+  wrong. Correct by design, but a real Aadhaar with one typo would leak 11 of 12 digits.
+  Parked for Module 8: use context ("Aadhaar" just before a 12-digit number).

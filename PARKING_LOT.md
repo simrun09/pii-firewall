@@ -17,3 +17,9 @@ Ideas that came up mid-module. Not now. Revisit after Module 10.
   pasting a log) would be wrongly "restored". Rare, but worth a safety check.
 
   - [DONE - D-008, Session 20] Same number in different formats got different placeholders.
+
+
+  - [Module 8] A mistyped real Aadhaar (wrong check digit) is NOT hidden, so 11 of 12 real
+  digits leak. Idea: if "Aadhaar"/"aadhar"/"UID" appears just before a 12-digit number,
+  hide it even when the check digit fails. Same idea could apply to "card" + 16 digits.
+  Found during the Session 22 demo with 2345-6789-0123.
