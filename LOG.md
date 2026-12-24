@@ -850,3 +850,34 @@ Nothing for now.
 ### Next
 - Session 24: point OpenAI's official Python library at my firewall and prove that an
   existing app only needs to change one line.
+
+
+## Session 24 - 2026-12-24
+
+Goal: prove an existing app can use the firewall by changing one line.
+
+### Steps
+1. Installed OpenAI's official Python library (`pip install openai`).
+2. Wrote `examples/existing_app.py`: a normal bank-assistant chatbot using the library,
+   with ONE change: `OpenAI(base_url="http://localhost:8000/v1", ...)`.
+3. Ran it through the firewall: the app got back the real number and PAN; the fake AI
+   received "My number is <PHONE_1> and PAN <PAN_1>." (system message passed through too).
+4. Noticed /received still held my earlier demo messages: RECEIVED lives in the fake AI's
+   memory until it restarts.
+5. Test: the official library talks to the firewall inside pytest
+   (http_client=the TestClient fixture). The app gets real values, the AI sees placeholders.
+6. pytest: 89 passed. Committed and pushed.
+
+### Learned
+- A "drop-in replacement" means existing code works after changing one setting:
+  here, base_url.
+- Copying OpenAI's exact address and response shape (contract 4) is why OpenAI's own
+  library accepted my firewall without complaint.
+- The library turns JSON into objects: response.choices[0].message.content.
+- A server's in-memory data (like RECEIVED) lasts only until the server restarts.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 25: one test with a REAL AI, keeping the API key safe → Milestone 2.
