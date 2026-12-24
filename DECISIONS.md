@@ -119,3 +119,11 @@ values are kept after the request; apps don't need to change anything.
 Trade-off: if an app drops very old messages from the history, numbering can shift.
 But then the AI no longer sees those messages either, so it doesn't matter.
 Would change if: an app sends only the latest message instead of the full history.
+
+## D-010: The firewall holds the AI provider's API key
+Date: 2026-12-24
+Options considered: apps pass their own key through; the firewall holds the key
+Chose: the firewall holds it (in .env, ignored by git)
+Why: one key in one place; apps never see it, so they can't leak it; apps keep using
+a dummy key, so they still only change one line (base_url).
+Would change if: different apps need to be billed to different accounts.
