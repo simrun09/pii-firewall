@@ -881,3 +881,39 @@ Nothing for now.
 
 ### Next
 - Session 25: one test with a REAL AI, keeping the API key safe → Milestone 2.
+
+## Session 25 - 2026-12-24 - MILESTONE 2
+
+Goal: the firewall in front of a real AI, with the key kept safe.
+
+### Steps
+1. Added .env to .gitignore BEFORE creating .env; checked with `git status` and
+   `git check-ignore -v .env`.
+2. D-010: the firewall holds the API key (in .env); apps send a dummy key.
+3. Firewall now reads UPSTREAM_URL, UPSTREAM_API_KEY, UPSTREAM_MODEL via python-dotenv.
+   Fixed the address assumption: Gemini's path is /v1beta/openai, not /v1, so the full
+   base address is now a setting and the firewall only adds /chat/completions.
+4. Added /debug/last-sent: a copy of the last request sent to the AI. Recorded AFTER
+   hiding, so it can only ever contain placeholders.
+5. Problems: timeouts and a 500. Narrowed it down link by link: called Gemini directly
+   and timed it (`time`): 46 s, then 4 min. Turned off silent retries (max_retries=0):
+   no 429, so not rate-limited; the full Flash model was just very slow on the free tier.
+   gemini-flash-lite-latest answered in 2.5 s (D-011).
+6. Real results: the company-chatbot app got a sensible reply; Gemini received only
+   "Priya (<PHONE_1>, PAN <PAN_1>)" and still wrote a correct SMS.
+
+### Learned
+- Secrets go in .env, which is ignored BEFORE it's created. Check git status every time.
+- "Authorization: Bearer <key>" is how API keys are sent.
+- Debug a chain one link at a time: app → firewall → AI. Test the last link directly.
+- Measure, don't guess: `time` showed the slowness; max_retries=0 ruled out rate limits.
+- OpenAI's library silently retries on some errors, which can hide what's going on.
+- External services can be slow or busy for reasons I can't control. That's why
+  everything was built and tested against a fake AI first.
+- Placeholders keep the KIND of data (<PHONE_1>), so the AI still understands context.
+
+### Parked
+- Clear errors instead of a vague 500 when the AI is slow (504) or rate-limited (429).
+
+### Next
+- Module 6: streaming, where replies arrive word by word and placeholders get cut in half.

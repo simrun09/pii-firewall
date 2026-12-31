@@ -4,8 +4,8 @@ A small program that finds personal details (Indian phone numbers, emails, PAN,
 Aadhaar, card numbers, UPI IDs) in text, so they can be hidden before the text is
 sent to an AI service like ChatGPT.
 
-Status: work in progress. The detector is done and measured (Milestone 1).
-Next: replacing the details with placeholders and putting them back afterwards.
+Status: work in progress. Milestone 2 reached: the firewall runs in front of a real AI
+(Google Gemini). Next: streaming replies, then detecting names.
 
 ## What it detects
 
@@ -41,6 +41,30 @@ I fixed the kind of problem, not the specific cases, and confirmed it on the fre
   needs messages from people who haven't seen this project.
 - Landline numbers aren't detected yet (decision D-003).
 - Names and addresses aren't detected yet (planned, using a small AI model).
+
+## Milestone 2: a real AI that never sees the personal data
+
+Any app that uses OpenAI's Python library can use the firewall by changing one line:
+
+    client = OpenAI(base_url="http://localhost:8000/v1", api_key="not-needed")
+
+A real run through the firewall, with Google Gemini behind it:
+
+    You sent:         Write a short, polite SMS reminding Priya (98765 43210, PAN ABCPK1234D)
+                      that her EMI is due on 5 January.
+    Gemini received:  Write a short, polite SMS reminding Priya (<PHONE_1>, PAN <PAN_1>)
+                      that her EMI is due on 5 January.
+    You got back:     Hi Priya, this is a friendly reminder that your loan EMI is due on
+                      5th January. Please ensure sufficient balance in your account to
+                      avoid any late charges. Thank you!
+
+(All values are fake. Names like "Priya" aren't detected yet; that's planned next.)
+
+How it works:
+- Every request gets a fresh random session; the full conversation is hidden in order,
+  so placeholders stay consistent, and the session is deleted right after (nothing kept).
+- The API key lives only in the firewall's .env file (never in code or on GitHub).
+- The upstream AI, key and model are settings, so switching providers needs no code change.
 
 ## Run it
 

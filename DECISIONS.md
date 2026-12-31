@@ -127,3 +127,14 @@ Chose: the firewall holds it (in .env, ignored by git)
 Why: one key in one place; apps never see it, so they can't leak it; apps keep using
 a dummy key, so they still only change one line (base_url).
 Would change if: different apps need to be billed to different accounts.
+
+## D-011: Use gemini-flash-lite-latest for the real-AI demo
+Date: 2026-12-24
+Options considered: gemini-3.8-flash (newest Flash), gemini-flash-lite-latest
+Measured (same 3-word prompt, free tier, no retries):
+  gemini-3.8-flash: 46 s, then 4 min, then timed out at 90 s
+  gemini-flash-lite-latest: 2.5 s
+Chose: gemini-flash-lite-latest
+Why: fast and reliable on the free tier; the demo only needs short, simple replies.
+Would change if: the full Flash model becomes reliably fast, or replies need more quality.
+Note: it's only a setting in .env (UPSTREAM_MODEL), so changing it needs no code change.

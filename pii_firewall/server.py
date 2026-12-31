@@ -35,7 +35,7 @@ def forward_to_ai(safe_request):
         f"{UPSTREAM_URL}/chat/completions",
         json=body,
         headers=headers,
-        timeout=60,
+        timeout=180,
     )
     response.raise_for_status()
     return response.json()

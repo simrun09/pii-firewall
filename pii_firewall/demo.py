@@ -1,7 +1,7 @@
 import httpx
 
 FIREWALL = "http://localhost:8000/v1/chat/completions"
-FAKE_AI_RECEIVED = "http://localhost:8001/received"
+LAST_SENT = "http://localhost:8000/debug/last-sent"
 
 print("Type a message and press Enter. Press Enter on an empty line to stop.")
 
@@ -13,8 +13,9 @@ while True:
     reply = httpx.post(
         FIREWALL,
         json={"model": "demo", "messages": [{"role": "user", "content": message}]},
+        timeout=60,
     ).json()
-    ai_saw = httpx.get(FAKE_AI_RECEIVED).json()[-1]["messages"][-1]["content"]
+    ai_saw = httpx.get(LAST_SENT).json()["messages"][-1]["content"]
 
     print("1. You sent:        ", message)
     print("2. The AI received: ", ai_saw)
