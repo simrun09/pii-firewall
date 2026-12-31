@@ -917,3 +917,39 @@ Goal: the firewall in front of a real AI, with the key kept safe.
 
 ### Next
 - Module 6: streaming, where replies arrive word by word and placeholders get cut in half.
+
+
+## Session 26 - 2026-12-31
+
+Goal: handle replies that arrive in pieces (Module 6 begins).
+
+### Steps
+1. Learned the half-placeholder problem: with streaming, a chunk can end in the middle
+   of a placeholder ("<PHO" + "NE_1>"). Restoring each chunk separately would show the
+   user the placeholder instead of their real value.
+2. Wrote `pii_firewall/streaming.py` → `StreamRestorer`:
+   - feed(chunk): glue the chunk to what's pending; if the end looks like the START of
+     a placeholder ("<" + capitals/digits/underscores, at the very end), hold that part
+     back and release the rest, restored
+   - flush(): at the end of the stream, release whatever is still held
+   - takes the restore function as a parameter, so it doesn't care where restoring
+     happens; it only decides WHEN text is safe to restore
+3. Tests: whole reply in one chunk, EVERY split into 2 chunks, EVERY split into 3 chunks
+   (~800 combinations), one character at a time, a real "<" isn't held, a lone "<"
+   waits for the next chunk, an unfinished placeholder is released at the end.
+4. pytest: 96 passed. Committed and pushed.
+
+### Learned
+- Streaming = the reply arrives in small chunks as it's written.
+- A buffer holds back only what MIGHT be incomplete, and releases it as soon as it's sure.
+- `$` in a regex means "end of the text".
+- A function can be passed in as a setting (dependency), which makes the class easy
+  to test with a fake.
+- Testing EVERY split point is stronger than hand-picking a few "tricky" ones.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 27: make the fake AI stream its replies the way real AIs do
+  (server-sent events).
