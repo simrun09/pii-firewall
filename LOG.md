@@ -953,3 +953,39 @@ Nothing for now.
 ### Next
 - Session 27: make the fake AI stream its replies the way real AIs do
   (server-sent events).
+
+
+  ## Session 27 - 2026-12-31
+
+Goal: make the fake AI stream its replies like real AIs do.
+
+### Steps
+1. Learned server-sent events (SSE): the server keeps the connection open and sends
+   "data: {json}" lines one after another; each chunk has a "delta" (the next bit of
+   text); the stream ends with "data: [DONE]".
+2. Rewrote `fake_ai.py`: if the request has "stream": true, it returns a StreamingResponse
+   that runs a generator (`yield`), sending the reply 4 characters at a time
+   (deliberately awkward). FAKE_AI_DELAY slows it down so I can watch. Without "stream",
+   it answers in one piece as before.
+3. Watched it with `curl -N` and with `examples/stream_app.py` (OpenAI's library,
+   stream=True, printing | between chunks):
+   I re|ceiv|ed: |Call| <PH|ONE_|1> o|r ma|il <|EMAI|L_1>| now|
+   <PHONE_1> and <EMAIL_1> each arrived in 3 pieces; one chunk ended with just "<".
+4. Tests: pieces add up to the full reply, the stream ends with [DONE], no piece ever
+   contains a whole placeholder.
+5. pytest: 99 passed. Committed and pushed.
+
+### Learned
+- A generator uses `yield`: it hands back one piece, pauses, and continues later.
+  Perfect for streaming.
+- range(start, stop, step): the third number is the step size.
+- `print(..., end="|", flush=True)` prints without a new line and shows it immediately.
+- A delta is a change: the client glues the deltas together into the full reply.
+- My Session 26 test for a lone "<" turned out to be exactly a real case.
+
+### Confused about
+Nothing for now.
+
+### Next
+- Session 28: the firewall streams too, using StreamRestorer so the user never sees
+  half a placeholder.
